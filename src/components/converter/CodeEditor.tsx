@@ -1,9 +1,12 @@
 "use client";
 
-import Editor, { type Monaco, type OnMount } from "@monaco-editor/react";
+import Editor, { loader, type Monaco, type OnMount } from "@monaco-editor/react";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
 import { setupMonaco } from "./monaco-setup";
+
+// Monaco servido pelo próprio domínio (copiado no build) — sem dependência de CDN e disponível offline
+if (typeof window !== "undefined") loader.config({ paths: { vs: `${window.location.origin}/monaco/vs` } });
 
 type EditorInstance = Parameters<OnMount>[0];
 

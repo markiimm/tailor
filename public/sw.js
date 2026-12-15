@@ -1,5 +1,5 @@
 /* Tailor — service worker: app shell offline + cache de assets estáticos e do Monaco */
-const VERSION = "tailor-v1";
+const VERSION = "tailor-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/192", "/icons/512"];
 
 self.addEventListener("install", (event) => {
@@ -42,9 +42,9 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (request.mode === "navigate") return event.respondWith(networkFirst(request));
-  if (url.origin === self.location.origin && (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/icons"))) {
+  if (url.origin === self.location.origin && (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/icons") || url.pathname.startsWith("/monaco"))) {
     return event.respondWith(cacheFirst(request));
   }
-  // Monaco Editor e Tailwind CDN (versões fixas) — cache para uso offline
+  // Tailwind CDN (pré-visualização) (versões fixas) — cache para uso offline
   if (url.hostname === "cdn.jsdelivr.net") return event.respondWith(cacheFirst(request));
 });

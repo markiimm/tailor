@@ -68,6 +68,7 @@ export function setupMonaco(monaco: Monaco) {
     ],
     colors: {
       "editor.background": "#00000000",
+      focusBorder: "#00000000",
       "editor.foreground": "#e4e4e7",
       "editor.lineHighlightBackground": "#ffffff07",
       "editor.lineHighlightBorder": "#00000000",
@@ -118,6 +119,7 @@ export function setupMonaco(monaco: Monaco) {
     ],
     colors: {
       "editor.background": "#00000000",
+      focusBorder: "#00000000",
       "editor.lineHighlightBackground": "#0000000a",
       "editor.lineHighlightBorder": "#00000000",
       "editorLineNumber.foreground": "#c4c4cc",
