@@ -40,6 +40,14 @@ interface ConverterCtx {
   clear: () => void;
   converting: boolean;
   forceConvert: () => void;
+  /** Conversão automática enquanto digita */
+  live: boolean;
+  setLive: (v: boolean) => void;
+  /** Há alterações no editor ainda não convertidas (modo manual) */
+  stale: boolean;
+  /** CSS efetivamente convertido (usado pela pré-visualização) */
+  convertedCss: string;
+  pasteFromClipboard: () => void;
   pulse: number;
   loadKey: number;
   outputView: OutputView;
@@ -66,7 +74,7 @@ interface ConverterCtx {
 export interface Markup {
   /** HTML com as classes originais */
   original: string;
-  /** HTML com Tailwind para a pré-visualização (sem prefixo) */
+  /** HTML com Tailwind para a pré-visualização (sempre v4, sem prefixo) */
   tailwind: string;
   rootClass: string;
   /** HTML com Tailwind para exportação (com prefixo, se houver) */
@@ -109,6 +117,7 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
   }));
   const [exampleId, setExampleId] = useState<string | undefined>(DEFAULT_EXAMPLE.id);
   const [converting, setConverting] = useState(false);
+  const [live, setLiveState] = useState(true);
   const [pulse, setPulse] = useState(0);
   const [loadKey, setLoadKey] = useState(0);
   const [outputView, setOutputView] = useState<OutputView>("classes");
@@ -125,6 +134,9 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setMounted(true);
     setHistory(loadHistory());
+    try {
+      if (localStorage.getItem("tailor:live") === "0") setLiveState(false);
+    } catch {}
     const shared = decodeShare(window.location.hash);
     if (shared) {
       setOptions(shared.options);
@@ -144,17 +156,18 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
 
   /* --------------------------- conversão em tempo real --------------------------- */
   useEffect(() => {
-    if (css === debouncedCss) return;
+    if (!live || css === debouncedCss) return;
     const id = setTimeout(() => setDebouncedCss(css), 110);
     return () => clearTimeout(id);
-  }, [css, debouncedCss]);
+  }, [css, debouncedCss, live]);
 
   const result = useMemo(() => convert(debouncedCss, options), [debouncedCss, options]);
   if (!result.error) lastGood.current = result;
   const display = result.error && lastGood.current ? lastGood.current : result;
 
+  // A pré-visualização roda com o Tailwind v4 local: gera as classes equivalentes em v4, sem prefixo
   const previewRules = useMemo(
-    () => (options.prefix ? convert(debouncedCss, { ...options, prefix: "" }).rules : display.rules),
+    () => (options.prefix || options.version !== 4 ? convert(debouncedCss, { ...options, prefix: "", version: 4 }).rules : display.rules),
     [debouncedCss, options, display.rules],
   );
 
@@ -165,9 +178,9 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
     const original = matches ? example.html : buildMarkup(display.rules);
     if (!mounted) return { original, tailwind: "", rootClass: "", exportHtml: "", exportRoot: "" };
     const exportMarkup = applyTailwind(original, display.rules);
-    const preview = options.prefix ? applyTailwind(original, previewRules) : exportMarkup;
+    const preview = previewRules === display.rules ? exportMarkup : applyTailwind(original, previewRules);
     return { original, tailwind: preview.html, rootClass: preview.rootClass, exportHtml: exportMarkup.html, exportRoot: exportMarkup.rootClass };
-  }, [exampleId, display.rules, mounted, options.prefix, previewRules]);
+  }, [exampleId, display.rules, mounted, previewRules]);
 
   const compName = useMemo(() => componentName(display.rules), [display.rules]);
   const jsx = useMemo(() => {
@@ -234,6 +247,22 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
   /* --------------------------------- ações --------------------------------- */
   const setCss = useCallback((v: string) => setCssState(v), []);
 
+  const setLive = useCallback(
+    (v: boolean) => {
+      setLiveState(v);
+      try {
+        localStorage.setItem("tailor:live", v ? "1" : "0");
+      } catch {}
+      if (v) setDebouncedCss(css);
+      toast({
+        title: v ? "Tempo real ativado" : "Modo manual",
+        description: v ? "As classes são atualizadas enquanto você digita." : "Clique em Converter (ou Ctrl+Enter) para atualizar.",
+        variant: "info",
+      });
+    },
+    [css, toast],
+  );
+
   const setOption = useCallback(<K extends keyof ConvertOptions>(key: K, value: ConvertOptions[K]) => {
     setOptions((o) => ({ ...o, [key]: value }));
   }, []);
@@ -250,6 +279,19 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
     },
     [toast],
   );
+
+  const pasteFromClipboard = useCallback(async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (!text.trim()) {
+        toast({ title: "Área de transferência vazia", description: "Copie algum CSS e tente de novo.", variant: "error" });
+        return;
+      }
+      loadCss(text, { toast: "CSS colado no editor" });
+    } catch {
+      toast({ title: "Sem acesso à área de transferência", description: "Clique no editor e use Ctrl+V.", variant: "error" });
+    }
+  }, [loadCss, toast]);
 
   const clear = useCallback(() => {
     setCssState("");
@@ -368,6 +410,11 @@ export function ConverterProvider({ children }: { children: React.ReactNode }) {
     clear,
     converting,
     forceConvert,
+    live,
+    setLive,
+    stale: css !== debouncedCss && !live,
+    convertedCss: debouncedCss,
+    pasteFromClipboard,
     pulse,
     loadKey,
     outputView,

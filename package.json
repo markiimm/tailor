@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "predev": "node scripts/copy-monaco.mjs",
-    "prebuild": "node scripts/copy-monaco.mjs"
+    "predev": "node scripts/copy-runtime.mjs",
+    "prebuild": "node scripts/copy-runtime.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
+    "@tailwindcss/browser": "^4.3.5",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.92.0",

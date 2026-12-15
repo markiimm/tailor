@@ -55,7 +55,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
           onBlurCapture={() => setFocused(false)}
           style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
           whileHover={{ z: 12 }}
-          className="spotlight glass highlight group/panel relative flex flex-col overflow-hidden rounded-3xl"
+          className="spotlight glass highlight group/panel relative flex flex-col rounded-3xl"
         >
           {/* brilho colorido atrás do painel */}
           <div
@@ -64,7 +64,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
               glow === "blue" ? "bg-blue-500/30" : "bg-violet-500/30"
             }`}
           />
-          <div className="flex h-12 items-center gap-3 border-b border-line px-4">
+          <div className="relative z-20 flex h-12 items-center gap-3 border-b border-line pr-2 pl-4">
             <div className="flex gap-1.5" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#ff5f57]/90 transition-transform group-hover/panel:scale-110" />
               <span className="size-2.5 rounded-full bg-[#febc2e]/90 transition-transform delay-75 group-hover/panel:scale-110" />
@@ -76,8 +76,8 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
             </div>
             <div className="ml-auto flex items-center gap-1">{actions}</div>
           </div>
-          <div className="relative h-[360px] sm:h-[440px] lg:h-[480px]">{children}</div>
-          {footer && <div className="border-t border-line">{footer}</div>}
+          <div className={`relative h-[360px] overflow-hidden sm:h-[440px] lg:h-[480px] ${footer ? "" : "rounded-b-3xl"}`}>{children}</div>
+          {footer && <div className="overflow-hidden rounded-b-3xl border-t border-line">{footer}</div>}
         </motion.div>
       </motion.div>
     </div>

@@ -543,4 +543,4 @@ export const EXAMPLES: Example[] = [
   },
 ];
 
-export const DEFAULT_EXAMPLE = EXAMPLES[0];
+export const DEFAULT_EXAMPLE = EXAMPLES[1];

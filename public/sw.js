@@ -1,5 +1,5 @@
 /* Tailor — service worker: app shell offline + cache de assets estáticos e do Monaco */
-const VERSION = "tailor-v2";
+const VERSION = "tailor-v3";
 const SHELL = ["/", "/manifest.webmanifest", "/icons/192", "/icons/512"];
 
 self.addEventListener("install", (event) => {
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (request.mode === "navigate") return event.respondWith(networkFirst(request));
-  if (url.origin === self.location.origin && (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/icons") || url.pathname.startsWith("/monaco"))) {
+  if (url.origin === self.location.origin && (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/icons") || url.pathname.startsWith("/monaco") || url.pathname.startsWith("/vendor"))) {
     return event.respondWith(cacheFirst(request));
   }
   // Tailwind CDN (pré-visualização) (versões fixas) — cache para uso offline

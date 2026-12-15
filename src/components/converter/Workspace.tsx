@@ -1,12 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Braces, Wind } from "lucide-react";
+import { ArrowRight, Braces, ClipboardPaste, Sparkles, Wand2, Wind } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Tooltip } from "@/components/ui/Tooltip";
+import { EXAMPLES } from "@/lib/examples";
 import { Badge, Kbd, Segmented } from "@/components/ui/controls";
 import { SUPPORTED_PROPERTY_COUNT } from "@/lib/converter";
-import { ActionBar, CopyIcon } from "./ActionBar";
+import { ActionBar, CopyIcon, InputActions, PanelAction } from "./ActionBar";
 import { CodeEditor, type EditorMarker } from "./CodeEditor";
 import { useConverter, type OutputView } from "./ConverterProvider";
 import { EditorPanel } from "./EditorPanel";
@@ -41,15 +43,27 @@ function Sweep({ k }: { k: number }) {
   );
 }
 
+/** Rótulo de etapa nos cabeçalhos: "1 · Seu CSS" → "2 · Tailwind" */
+function StepTitle({ n, label, hint }: { n: number; label: string; hint: string }) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span className="grid size-5 shrink-0 place-items-center rounded-md bg-linear-to-br from-blue-500 to-violet-500 text-[10px] font-bold text-white shadow-[0_0_12px_-2px_rgba(139,92,246,0.7)]">{n}</span>
+      <span className="truncate font-semibold text-fg">{label}</span>
+      <span className="hidden truncate font-mono text-[11px] font-normal text-subtle md:inline">{hint}</span>
+    </span>
+  );
+}
+
 function OutputPanel() {
-  const { outputView, setOutputView, outputText, outputLanguage, copyOutput, pulse, display, result } = useConverter();
+  const { outputView, setOutputView, outputText, outputLanguage, copyOutput, pulse, display, result, stale, forceConvert } = useConverter();
   const [copied, setCopied] = useState(false);
+  const copyLabel = outputView === "classes" ? "Copiar" : outputView === "html" ? "Copiar HTML" : "Copiar JSX";
   return (
     <EditorPanel
       floatDelay={1.2}
       glow="violet"
       icon={<Wind className="size-3.5 text-cyan-400" />}
-      title={<span className="truncate">tailwind</span>}
+      title={<StepTitle n={2} label="Tailwind" hint="resultado" />}
       actions={
         <>
           <Segmented<OutputView>
@@ -57,32 +71,84 @@ function OutputPanel() {
             value={outputView}
             onChange={setOutputView}
             options={[
-              { value: "classes", label: "Classes" },
-              { value: "html", label: "HTML" },
-              { value: "jsx", label: "JSX" },
+              { value: "classes", label: "Classes", title: "Só as classes, agrupadas por seletor" },
+              { value: "html", label: "HTML", title: "HTML pronto com as classes aplicadas" },
+              { value: "jsx", label: "JSX", title: "Componente React com className" },
             ]}
           />
-          <Button
-            size="icon"
-            variant="ghost"
-            aria-label="Copiar saída"
-            onClick={() => {
-              copyOutput();
-              if (display.rules.length) {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              }
-            }}
-          >
-            <CopyIcon copied={copied} />
-          </Button>
+          <Tooltip label={copyLabel} description="Copia exatamente o que está nesta aba" side="bottom">
+            <PanelAction
+              icon={<CopyIcon copied={copied} className="size-3.5" />}
+              label="Copiar"
+              onClick={() => {
+                copyOutput();
+                if (display.rules.length) {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                }
+              }}
+            />
+          </Tooltip>
         </>
       }
     >
       <Sweep k={pulse} />
       {result.error && <div className="pointer-events-none absolute inset-0 z-10 bg-rose-500/[0.03] ring-1 ring-rose-500/20 ring-inset" />}
-      <CodeEditor value={outputText} language={outputLanguage} path={`output.${outputView}`} readOnly wordWrap ariaLabel="Resultado Tailwind" />
+      <AnimatePresence>
+        {stale && (
+          <motion.button
+            type="button"
+            onClick={forceConvert}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="absolute top-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full whitespace-nowrap border border-amber-400/30 bg-amber-400/10 px-3.5 py-1.5 text-xs font-medium text-amber-500 backdrop-blur-md transition-colors hover:bg-amber-400/20 dark:text-amber-300"
+          >
+            <span className="size-1.5 animate-pulse rounded-full bg-amber-400" />
+            Alterações pendentes · Converter
+            <Wand2 className="size-3.5" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+      <div className={`size-full transition-opacity duration-300 ${stale ? "opacity-50" : ""}`}>
+        <CodeEditor value={outputText} language={outputLanguage} path={`output.${outputView}`} readOnly wordWrap ariaLabel="Resultado Tailwind" />
+      </div>
     </EditorPanel>
+  );
+}
+
+/** Estado vazio: convida a colar, digitar ou carregar um exemplo. */
+function EmptyInput() {
+  const { pasteFromClipboard, loadCss } = useConverter();
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.96 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      className="pointer-events-none absolute inset-0 z-10 grid place-items-center p-6"
+    >
+      <div className="flex max-w-xs flex-col items-center text-center">
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-blue-500/20 to-violet-500/20 ring-1 ring-violet-500/30"
+        >
+          <Braces className="size-6 text-violet-400" />
+        </motion.div>
+        <p className="mt-4 font-semibold text-fg">Comece colando seu CSS</p>
+        <p className="mt-1 text-sm text-muted">Ou clique aqui e digite — as classes aparecem ao lado na hora.</p>
+        <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-2">
+          <Button size="sm" variant="primary" onClick={pasteFromClipboard}>
+            <ClipboardPaste className="size-3.5" />
+            Colar CSS
+          </Button>
+          <Button size="sm" onClick={() => loadCss(EXAMPLES[1].css, { exampleId: EXAMPLES[1].id, toast: `Exemplo "${EXAMPLES[1].name}" carregado` })}>
+            <Sparkles className="size-3.5 text-violet-400" />
+            Usar um exemplo
+          </Button>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -105,11 +171,7 @@ function InputPanel() {
   }, [result]);
 
   return (
-    <EditorPanel
-      icon={<Braces className="size-3.5 text-blue-400" />}
-      title={<span className="truncate">input.css</span>}
-      actions={<span className="hidden text-[11px] text-subtle sm:inline">{css.split("\n").length} linhas</span>}
-    >
+    <EditorPanel icon={<Braces className="size-3.5 text-blue-400" />} title={<StepTitle n={1} label="Seu CSS" hint="input.css" />} actions={<InputActions />}>
       <AnimatePresence>
         {loadKey > 0 && (
           <motion.div
@@ -122,6 +184,7 @@ function InputPanel() {
           />
         )}
       </AnimatePresence>
+      <AnimatePresence>{!css.trim() && <EmptyInput />}</AnimatePresence>
       <CodeEditor
         value={css}
         onChange={setCss}
