@@ -51,7 +51,7 @@ export function ExportModal() {
             className="glass-strong highlight border-beam relative flex w-full max-w-3xl flex-col overflow-hidden rounded-3xl"
           >
             <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
-              <div className="grid size-9 place-items-center rounded-xl bg-linear-to-br from-cyan-400 to-blue-600 text-white shadow-lg shadow-cyan-500/20">
+              <div className="grid size-9 place-items-center rounded-xl bg-linear-to-br from-zinc-600 to-zinc-900 text-white shadow-lg shadow-black/20 ring-1 ring-white/10">
                 <FileCode2 className="size-4" />
               </div>
               <div>

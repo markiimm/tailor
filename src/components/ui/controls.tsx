@@ -20,8 +20,8 @@ export function Switch({ checked, onChange, label, hint }: SwitchProps) {
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[3px] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
-          checked ? "bg-linear-to-r from-blue-500 to-violet-500 shadow-[0_0_16px_-2px_rgba(139,92,246,0.7)]" : "bg-fg/10 group-hover:bg-fg/15"
+        className={`relative flex h-[22px] w-[38px] shrink-0 items-center rounded-full p-[3px] outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-fg/40 ${
+          checked ? "bg-linear-to-r from-zinc-400 to-zinc-400 shadow-[0_0_16px_-2px_rgba(255,255,255,0.24)]" : "bg-fg/10 group-hover:bg-fg/15"
         }`}
       >
         <motion.span
@@ -56,7 +56,7 @@ export function Segmented<T extends string | number>({ value, onChange, options,
             aria-checked={active}
             title={o.title}
             onClick={() => onChange(o.value)}
-            className={`relative rounded-[10px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
+            className={`relative rounded-[10px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-fg/40 ${
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm"
             } ${active ? "text-fg" : "text-muted hover:text-fg"}`}
           >

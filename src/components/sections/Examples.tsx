@@ -41,25 +41,25 @@ export function Examples() {
                 <button
                   type="button"
                   onClick={() => loadCss(ex.css, { exampleId: ex.id, toast: `Exemplo "${ex.name}" carregado`, scroll: true })}
-                  className={`spotlight glass highlight group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
-                    active ? "border-violet-500/40" : ""
+                  className={`spotlight glass highlight group relative flex h-full w-full flex-col overflow-hidden rounded-3xl p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-fg/40 ${
+                    active ? "border-fg/40" : ""
                   }`}
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   <div
                     aria-hidden
                     className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-50"
-                    style={{ background: `linear-gradient(135deg, ${ex.accent[0]}, ${ex.accent[1]})` }}
+                    style={{ background: "var(--tile)" }}
                   />
                   <div className="flex items-start justify-between" style={{ transform: "translateZ(40px)" }}>
                     <span
                       className="grid size-11 place-items-center rounded-2xl text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
-                      style={{ background: `linear-gradient(135deg, ${ex.accent[0]}, ${ex.accent[1]})`, boxShadow: `0 10px 30px -10px ${ex.accent[0]}` }}
+                      style={{ background: "var(--tile)", boxShadow: "0 10px 30px -12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)" }}
                     >
                       <ExampleGlyph icon={ex.icon} className="size-5" />
                     </span>
                     {active ? (
-                      <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-violet-400 uppercase">No editor</span>
+                      <span className="rounded-full bg-fg/9 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-fg/75 uppercase">No editor</span>
                     ) : (
                       <ArrowUpRight className="size-4 text-subtle transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
                     )}

@@ -28,7 +28,7 @@ export function SectionHeading({ eyebrow, title, description, icon, align = "cen
       className={`flex flex-col gap-4 ${align === "center" ? "items-center text-center" : "items-start"} md:flex-row md:items-end md:justify-between md:text-left`}
     >
       <div className={`flex max-w-2xl flex-col gap-3 ${align === "center" ? "items-center md:items-start" : ""}`}>
-        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-violet-400 uppercase">
+        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-fg/75 uppercase">
           {icon}
           {eyebrow}
         </span>

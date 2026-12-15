@@ -14,8 +14,13 @@
   --glass-strong: rgba(255, 255, 255, 0.86);
   --card: rgba(255, 255, 255, 0.55);
   --grid-line: rgba(20, 20, 60, 0.07);
-  --spot: rgba(99, 102, 241, 0.1);
-  --orb-opacity: 0.35;
+  --spot: rgba(0, 0, 0, 0.045);
+  --orb-opacity: 0.5;
+  --accent: #0a0a0a;
+  --accent-fg: #fafafa;
+  --glow: rgba(0, 0, 0, 0.18);
+  --edge: rgba(0, 0, 0, 0.35);
+  --tile: linear-gradient(135deg, #3f3f46, #09090b);
   color-scheme: light;
 }
 
@@ -31,8 +36,13 @@
   --glass-strong: rgba(14, 14, 18, 0.82);
   --card: rgba(255, 255, 255, 0.022);
   --grid-line: rgba(255, 255, 255, 0.055);
-  --spot: rgba(99, 102, 241, 0.13);
-  --orb-opacity: 0.55;
+  --spot: rgba(255, 255, 255, 0.055);
+  --orb-opacity: 0.6;
+  --accent: #fafafa;
+  --accent-fg: #0a0a0a;
+  --glow: rgba(255, 255, 255, 0.14);
+  --edge: rgba(255, 255, 255, 0.55);
+  --tile: linear-gradient(135deg, #52525b, #18181b);
   color-scheme: dark;
 }
 
@@ -47,9 +57,8 @@
   --color-glass: var(--glass);
   --color-glass-strong: var(--glass-strong);
   --color-card: var(--card);
-  --color-electric: #3b82f6;
-  --color-plasma: #8b5cf6;
-  --color-ion: #22d3ee;
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --animate-shimmer: shimmer 2.4s linear infinite;
@@ -134,7 +143,7 @@ body {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
+  background: color-mix(in oklab, var(--fg) 22%, transparent);
 }
 
 /* Barra de rolagem discreta */
@@ -166,7 +175,7 @@ body {
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee, #60a5fa);
+  background-image: linear-gradient(90deg, var(--fg) 0%, var(--subtle) 30%, var(--fg) 55%, var(--muted) 80%, var(--fg) 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -205,7 +214,7 @@ body {
 
 .spotlight::after {
   padding: 1px;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, 0.7), rgba(34, 211, 238, 0.25) 35%, transparent 60%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--edge), color-mix(in oklab, var(--edge) 30%, transparent) 35%, transparent 60%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -230,7 +239,7 @@ body {
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 0deg, #3b82f6 60deg, #8b5cf6 120deg, #22d3ee 180deg, transparent 240deg);
+  background: conic-gradient(from var(--angle), transparent 0deg, var(--subtle) 70deg, var(--fg) 120deg, var(--subtle) 170deg, transparent 240deg);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);

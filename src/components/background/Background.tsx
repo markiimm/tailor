@@ -15,7 +15,7 @@ function Particles() {
     let h = 0;
     let raf = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const colors = ["96,165,250", "167,139,250", "34,211,238"];
+    const colors = ["255,255,255", "212,212,216", "161,161,170"];
     type P = { x: number; y: number; vx: number; vy: number; r: number; c: string; tw: number };
     let ps: P[] = [];
 
@@ -92,9 +92,9 @@ export function Background() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       {/* Orbes de gradiente com parallax */}
-      <motion.div style={{ y: y1 }} className="opacity-(--orb-opacity) absolute -top-48 left-[8%] size-[620px] rounded-full bg-blue-600/40 blur-[130px]" />
-      <motion.div style={{ y: y2 }} className="opacity-(--orb-opacity) absolute -top-24 right-[2%] size-[520px] rounded-full bg-violet-600/40 blur-[130px]" />
-      <motion.div style={{ y: y3 }} className="opacity-(--orb-opacity) absolute top-[55%] left-[35%] size-[460px] rounded-full bg-cyan-500/25 blur-[140px]" />
+      <motion.div style={{ y: y1 }} className="opacity-(--orb-opacity) absolute -top-48 left-[8%] size-[620px] rounded-full bg-fg/24 blur-[130px]" />
+      <motion.div style={{ y: y2 }} className="opacity-(--orb-opacity) absolute -top-24 right-[2%] size-[520px] rounded-full bg-fg/24 blur-[130px]" />
+      <motion.div style={{ y: y3 }} className="opacity-(--orb-opacity) absolute top-[55%] left-[35%] size-[460px] rounded-full bg-fg/15 blur-[140px]" />
 
       {/* Grid 3D em perspectiva */}
       <motion.div style={{ opacity: gridOpacity }} className="absolute inset-x-0 top-0 h-[85vh] [perspective:700px]">

@@ -81,7 +81,7 @@ export function SettingsBar() {
                 setLastPrefix(v);
                 setOption("prefix", v);
               }}
-              className="h-7 rounded-lg border border-line-strong bg-fg/[0.04] px-2 font-mono text-xs text-fg outline-none focus:border-violet-400/60 focus:ring-2 focus:ring-violet-400/20"
+              className="h-7 rounded-lg border border-line-strong bg-fg/[0.04] px-2 font-mono text-xs text-fg outline-none focus:border-fg/60 focus:ring-2 focus:ring-fg/20"
             />
           )}
         </AnimatePresence>
@@ -99,7 +99,7 @@ export function SettingsBar() {
         className="flex w-full items-center gap-2 px-4 py-3 text-sm font-medium text-fg lg:hidden"
         aria-expanded={open}
       >
-        <SlidersHorizontal className="size-4 text-violet-400" />
+        <SlidersHorizontal className="size-4 text-fg/75" />
         Configurações
         <motion.span animate={{ rotate: open ? 180 : 0 }} className="ml-auto">
           <ChevronDown className="size-4 text-muted" />
@@ -118,7 +118,7 @@ export function SettingsBar() {
         )}
       </AnimatePresence>
       <div className="hidden flex-wrap items-center justify-center gap-x-5 gap-y-3 px-5 py-3 lg:flex">
-        <SlidersHorizontal className="size-4 text-violet-400" aria-hidden />
+        <SlidersHorizontal className="size-4 text-fg/75" aria-hidden />
         {controls("d-")}
       </div>
     </div>

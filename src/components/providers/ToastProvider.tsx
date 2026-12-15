@@ -33,9 +33,9 @@ function AnimatedCheck() {
 }
 
 const STYLES: Record<Variant, string> = {
-  success: "from-emerald-400 to-cyan-400 text-black",
+  success: "from-emerald-400 to-zinc-300 text-black",
   error: "from-rose-500 to-orange-400 text-white",
-  info: "from-blue-500 to-violet-500 text-white",
+  info: "from-zinc-100 to-zinc-300 text-zinc-900",
 };
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {

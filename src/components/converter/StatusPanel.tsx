@@ -28,13 +28,13 @@ export function StatusPanel() {
   return (
     <div className="glass highlight overflow-hidden rounded-2xl">
       <div className="grid grid-cols-2 divide-line sm:grid-cols-4 sm:divide-x">
-        <Stat icon={<Sparkles className="size-4 text-violet-400" />} label="classes geradas">
+        <Stat icon={<Sparkles className="size-4 text-fg/75" />} label="classes geradas">
           <AnimatedNumber value={display.classCount} duration={0.5} />
         </Stat>
-        <Stat icon={<Layers className="size-4 text-blue-400" />} label="seletores">
+        <Stat icon={<Layers className="size-4 text-fg/75" />} label="seletores">
           <AnimatedNumber value={display.rules.length} duration={0.5} />
         </Stat>
-        <Stat icon={<Gauge className="size-4 text-cyan-400" />} label={`${display.convertedCount}/${display.declarationCount} declarações`} tone={pct === 100 ? "ok" : "default"}>
+        <Stat icon={<Gauge className="size-4 text-fg/75" />} label={`${display.convertedCount}/${display.declarationCount} declarações`} tone={pct === 100 ? "ok" : "default"}>
           {pct}%
         </Stat>
         <button

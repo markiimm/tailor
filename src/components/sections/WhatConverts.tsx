@@ -86,7 +86,7 @@ export function WhatConverts() {
             className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${active === c.id ? "text-fg" : "text-muted hover:text-fg"}`}
           >
             {active === c.id && (
-              <motion.span layoutId="cat-pill" transition={{ type: "spring", stiffness: 450, damping: 34 }} className="glass-strong absolute inset-0 rounded-full shadow-[0_0_24px_-6px_rgba(139,92,246,0.6)]" />
+              <motion.span layoutId="cat-pill" transition={{ type: "spring", stiffness: 450, damping: 34 }} className="glass-strong absolute inset-0 rounded-full shadow-[0_0_24px_-6px_rgba(255,255,255,0.21)]" />
             )}
             <span className="relative z-10 inline-flex items-center gap-2">
               {c.icon}
@@ -116,9 +116,9 @@ export function WhatConverts() {
                 }}
                 className="group grid items-center gap-2 border-b border-line px-6 py-3.5 transition-colors last:border-0 hover:bg-fg/[0.025] md:grid-cols-[1fr_auto_1fr] md:gap-4"
               >
-                <code className="font-mono text-[13px] text-blue-500 dark:text-blue-300">{r.decl}</code>
-                <ArrowRight className="hidden size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-violet-400 md:block" />
-                <code className="font-mono text-[13px] font-medium break-all text-cyan-600 dark:text-cyan-300">{r.classes}</code>
+                <code className="font-mono text-[13px] text-fg/75 dark:text-fg/75">{r.decl}</code>
+                <ArrowRight className="hidden size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-fg/75 md:block" />
+                <code className="font-mono text-[13px] font-medium break-all text-fg/75 dark:text-fg/75">{r.classes}</code>
               </motion.li>
             ))}
           </motion.ul>

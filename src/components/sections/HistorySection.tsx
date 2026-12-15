@@ -58,9 +58,9 @@ export function HistorySection() {
               <motion.div
                 animate={{ rotate: [0, -8, 8, 0], y: [0, -4, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-blue-500/20 to-violet-500/20 ring-1 ring-violet-500/20"
+                className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-zinc-400/20 to-zinc-400/20 ring-1 ring-fg/20"
               >
-                <Clock className="size-6 text-violet-400" />
+                <Clock className="size-6 text-fg/75" />
               </motion.div>
               <div>
                 <p className="font-medium text-fg">Nenhuma conversão ainda</p>
@@ -85,7 +85,7 @@ export function HistorySection() {
                         <p className="truncate font-mono text-sm font-medium text-fg">{h.title}</p>
                         <p className="mt-0.5 text-xs text-subtle">{timeAgo(h.createdAt, now)}</p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold text-violet-400">{h.classCount} classes</span>
+                      <span className="shrink-0 rounded-full bg-fg/6 px-2 py-0.5 text-[11px] font-semibold text-fg/75">{h.classCount} classes</span>
                     </div>
                     <pre className="mt-3 h-20 overflow-hidden rounded-xl border border-line bg-black/[0.03] p-2.5 font-mono text-[10.5px] leading-relaxed text-subtle [mask-image:linear-gradient(to_bottom,black_45%,transparent)] dark:bg-black/30">
                       {h.css.trim().split("\n").slice(0, 6).join("\n")}

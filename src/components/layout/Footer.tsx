@@ -37,7 +37,7 @@ export function Footer() {
 
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-line">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-violet-500/60 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-zinc-400/60 to-transparent" />
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -52,7 +52,7 @@ export function Footer() {
               viewport={{ once: true }}
               className="spotlight glass highlight mt-6 inline-flex items-center gap-4 rounded-2xl px-5 py-4"
             >
-              <span className="relative grid size-10 place-items-center rounded-xl bg-linear-to-br from-blue-500 to-violet-600 text-white shadow-lg shadow-violet-500/30">
+              <span className="relative grid size-10 place-items-center rounded-xl bg-linear-to-br from-zinc-600 to-zinc-900 text-white shadow-lg shadow-black/30 ring-1 ring-white/10">
                 <Sparkles className="size-4" />
                 <span className="absolute -top-0.5 -right-0.5 size-2.5 animate-pulse rounded-full bg-emerald-400 ring-2 ring-bg" />
               </span>
@@ -71,7 +71,7 @@ export function Footer() {
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-fg">
-                    <span className="h-px w-0 bg-violet-400 transition-all duration-300 group-hover:w-3" />
+                    <span className="h-px w-0 bg-fg/70 transition-all duration-300 group-hover:w-3" />
                     {l.label}
                   </a>
                 </li>

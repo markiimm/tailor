@@ -36,7 +36,7 @@ function Sweep({ k }: { k: number }) {
           initial={{ x: "-100%", opacity: 0 }}
           animate={{ x: "100%", opacity: [0, 1, 0] }}
           transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
-          className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-transparent via-violet-500/15 to-transparent"
+          className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-transparent via-zinc-400/15 to-transparent"
         />
       )}
     </AnimatePresence>
@@ -47,7 +47,7 @@ function Sweep({ k }: { k: number }) {
 function StepTitle({ n, label, hint }: { n: number; label: string; hint: string }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
-      <span className="grid size-5 shrink-0 place-items-center rounded-md bg-linear-to-br from-blue-500 to-violet-500 text-[10px] font-bold text-white shadow-[0_0_12px_-2px_rgba(139,92,246,0.7)]">{n}</span>
+      <span className="grid size-5 shrink-0 place-items-center rounded-md bg-accent text-[10px] font-bold text-accent-fg">{n}</span>
       <span className="truncate font-semibold text-fg">{label}</span>
       <span className="hidden truncate font-mono text-[11px] font-normal text-subtle md:inline">{hint}</span>
     </span>
@@ -62,7 +62,7 @@ function OutputPanel() {
     <EditorPanel
       floatDelay={1.2}
       glow="violet"
-      icon={<Wind className="size-3.5 text-cyan-400" />}
+      icon={<Wind className="size-3.5 text-fg/75" />}
       title={<StepTitle n={2} label="Tailwind" hint="resultado" />}
       actions={
         <>
@@ -131,9 +131,9 @@ function EmptyInput() {
         <motion.div
           animate={{ y: [0, -6, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-blue-500/20 to-violet-500/20 ring-1 ring-violet-500/30"
+          className="grid size-14 place-items-center rounded-2xl bg-linear-to-br from-zinc-400/20 to-zinc-400/20 ring-1 ring-fg/30"
         >
-          <Braces className="size-6 text-violet-400" />
+          <Braces className="size-6 text-fg/75" />
         </motion.div>
         <p className="mt-4 font-semibold text-fg">Comece colando seu CSS</p>
         <p className="mt-1 text-sm text-muted">Ou clique aqui e digite — as classes aparecem ao lado na hora.</p>
@@ -143,7 +143,7 @@ function EmptyInput() {
             Colar CSS
           </Button>
           <Button size="sm" onClick={() => loadCss(EXAMPLES[1].css, { exampleId: EXAMPLES[1].id, toast: `Exemplo "${EXAMPLES[1].name}" carregado` })}>
-            <Sparkles className="size-3.5 text-violet-400" />
+            <Sparkles className="size-3.5 text-fg/75" />
             Usar um exemplo
           </Button>
         </div>
@@ -171,7 +171,7 @@ function InputPanel() {
   }, [result]);
 
   return (
-    <EditorPanel icon={<Braces className="size-3.5 text-blue-400" />} title={<StepTitle n={1} label="Seu CSS" hint="input.css" />} actions={<InputActions />}>
+    <EditorPanel icon={<Braces className="size-3.5 text-fg/75" />} title={<StepTitle n={1} label="Seu CSS" hint="input.css" />} actions={<InputActions />}>
       <AnimatePresence>
         {loadKey > 0 && (
           <motion.div
@@ -180,7 +180,7 @@ function InputPanel() {
             initial={{ opacity: 1, backdropFilter: "blur(8px)" }}
             animate={{ opacity: 0, backdropFilter: "blur(0px)" }}
             transition={{ duration: 0.55, ease: "easeOut" }}
-            className="pointer-events-none absolute inset-0 z-10 bg-linear-to-b from-blue-500/10 to-transparent"
+            className="pointer-events-none absolute inset-0 z-10 bg-linear-to-b from-zinc-400/10 to-transparent"
           />
         )}
       </AnimatePresence>
@@ -214,7 +214,7 @@ export function Workspace() {
         <motion.div variants={item}>
           <a href="#como-funciona" className="group">
             <Badge className="glass gap-2 py-1.5 pr-3 pl-1.5 transition-colors group-hover:border-line-strong">
-              <span className="rounded-full bg-linear-to-r from-blue-500 to-violet-500 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">Novo</span>
+              <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent-fg uppercase">Novo</span>
               Tailwind v4 + {SUPPORTED_PROPERTY_COUNT} propriedades CSS
               <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
             </Badge>

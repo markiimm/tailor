@@ -76,7 +76,7 @@ function Frame({ srcDoc, title, frameRef, onLoaded }: { srcDoc: string; title: s
       <AnimatePresence>
         {loading && (
           <motion.div initial={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 grid place-items-center bg-bg/30 backdrop-blur-sm">
-            <span className="size-5 animate-spin rounded-full border-2 border-violet-400 border-t-transparent" />
+            <span className="size-5 animate-spin rounded-full border-2 border-fg/30 border-t-transparent" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -89,10 +89,10 @@ function SideLabel({ side, className = "" }: { side: Side; className?: string })
   return (
     <span
       className={`pointer-events-none absolute top-3 z-10 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide uppercase backdrop-blur-md ${
-        original ? "bg-blue-500/15 text-blue-400 ring-1 ring-blue-500/30" : "bg-cyan-500/15 text-cyan-400 ring-1 ring-cyan-500/30"
+        original ? "bg-fg/9 text-fg/75 ring-1 ring-fg/30" : "bg-fg/9 text-fg/75 ring-1 ring-fg/30"
       } ${className}`}
     >
-      <span className={`size-1.5 rounded-full ${original ? "bg-blue-400" : "bg-cyan-400"}`} />
+      <span className={`size-1.5 rounded-full ${original ? "bg-fg/70" : "bg-fg/70"}`} />
       {original ? "Antes · CSS" : "Depois · Tailwind"}
     </span>
   );
@@ -232,7 +232,7 @@ export function BeforeAfter() {
               }`}
             >
               {active && <motion.span layoutId="ba-example" transition={{ type: "spring", stiffness: 450, damping: 34 }} className="glass-strong absolute inset-0 rounded-full" />}
-              <span className="relative grid size-6 place-items-center rounded-full text-white" style={{ background: `linear-gradient(135deg, ${ex.accent[0]}, ${ex.accent[1]})` }}>
+              <span className="relative grid size-6 place-items-center rounded-full text-white" style={{ background: "var(--tile)" }}>
                 <ExampleGlyph icon={ex.icon} className="size-3" />
               </span>
               <span className="relative">{ex.name}</span>
@@ -318,13 +318,13 @@ export function BeforeAfter() {
                     }}
                     className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-2 py-1.5 text-xs hover:bg-fg/[0.04]"
                   >
-                    <code className="font-mono text-violet-400">
+                    <code className="font-mono text-fg/75">
                       &lt;{m.tag}&gt;{m.cls ? ` .${m.cls.split(" ")[0]}` : ""}
                     </code>
                     <span className="font-mono text-muted">{m.prop}</span>
-                    <span className="font-mono text-blue-400">{m.original}</span>
+                    <span className="font-mono text-fg/75">{m.original}</span>
                     <ArrowRight className="size-3 text-subtle" />
-                    <span className="font-mono text-cyan-400">{m.tailwind}</span>
+                    <span className="font-mono text-fg/75">{m.tailwind}</span>
                   </li>
                 ))}
               </ul>
@@ -332,7 +332,7 @@ export function BeforeAfter() {
                 <div className="flex flex-wrap items-center gap-2 border-t border-line px-6 py-2.5 text-xs text-muted">
                   <TriangleAlert className="size-3.5 text-amber-400" />
                   Diferenças de cor vêm do arredondamento para a paleta Tailwind.
-                  <button onClick={() => setOption("colorMode", "keep")} className="font-medium text-violet-400 hover:text-violet-300">
+                  <button onClick={() => setOption("colorMode", "keep")} className="font-medium text-fg/75 hover:text-fg/75">
                     Usar cores exatas (Manter hex) →
                   </button>
                 </div>
@@ -392,7 +392,7 @@ export function BeforeAfter() {
                           onPointerLeave={() => setDragging(false)}
                         />
                       )}
-                      <div className="absolute inset-y-0 z-30 w-px bg-linear-to-b from-blue-400 via-violet-400 to-cyan-400 shadow-[0_0_20px_rgba(139,92,246,0.8)]" style={{ left: `${pos}%` }}>
+                      <div className="absolute inset-y-0 z-30 w-px bg-linear-to-b from-zinc-300 via-zinc-300 to-zinc-300 shadow-[0_0_20px_rgba(255,255,255,0.25)]" style={{ left: `${pos}%` }}>
                         <motion.button
                           type="button"
                           aria-label="Arraste para comparar (setas ← →)"
@@ -406,9 +406,9 @@ export function BeforeAfter() {
                             if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 5));
                             if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 5));
                           }}
-                          className="glass-strong absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full shadow-[0_0_30px_rgba(139,92,246,0.5)]"
+                          className="glass-strong absolute top-1/2 left-1/2 grid size-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full shadow-[0_0_30px_rgba(255,255,255,0.17)]"
                         >
-                          <SplitSquareHorizontal className="size-4 text-violet-400" />
+                          <SplitSquareHorizontal className="size-4 text-fg/75" />
                         </motion.button>
                       </div>
                     </>
@@ -425,8 +425,8 @@ export function BeforeAfter() {
             {hovered?.o ? (
               <motion.div key={`h-${hover}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.15 }} className="flex flex-col gap-1.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
-                  <code className="rounded-md bg-violet-500/10 px-1.5 py-0.5 font-mono font-semibold text-violet-400">&lt;{hovered.o.tag}&gt;</code>
-                  <code className="font-mono text-blue-400">{hovered.o.cls ? `.${hovered.o.cls.split(" ").join(" .")}` : "(sem classe)"}</code>
+                  <code className="rounded-md bg-fg/6 px-1.5 py-0.5 font-mono font-semibold text-fg/75">&lt;{hovered.o.tag}&gt;</code>
+                  <code className="font-mono text-fg/75">{hovered.o.cls ? `.${hovered.o.cls.split(" ").join(" .")}` : "(sem classe)"}</code>
                   <span className="text-subtle">
                     {Math.round(hovered.o.w)}×{Math.round(hovered.o.h)}px
                   </span>
@@ -442,7 +442,7 @@ export function BeforeAfter() {
                     )
                   )}
                 </div>
-                <code className="font-mono leading-relaxed break-all text-cyan-600 dark:text-cyan-300">{hovered.t?.cls || "—"}</code>
+                <code className="font-mono leading-relaxed break-all text-fg/75 dark:text-fg/75">{hovered.t?.cls || "—"}</code>
               </motion.div>
             ) : (
               <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full items-center gap-2 py-3 text-xs text-subtle">

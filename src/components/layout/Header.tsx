@@ -71,7 +71,7 @@ function StarButton() {
       rel="noreferrer"
       whileHover={{ y: -1.5 }}
       whileTap={{ scale: 0.95 }}
-      className="group relative hidden h-9 items-center gap-2 overflow-hidden rounded-xl border border-line-strong bg-fg/[0.04] pr-1 pl-3 text-xs font-medium text-fg transition-colors hover:border-violet-400/40 sm:flex"
+      className="group relative hidden h-9 items-center gap-2 overflow-hidden rounded-xl border border-line-strong bg-fg/[0.04] pr-1 pl-3 text-xs font-medium text-fg transition-colors hover:border-fg/40 sm:flex"
     >
       <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       <GithubIcon className="size-4" />
@@ -106,7 +106,7 @@ export function Header() {
         }`}
       >
         <a href="#converter" className="group flex items-center gap-2.5 rounded-xl px-1.5 py-1">
-          <motion.span whileHover={{ rotate: -12, scale: 1.08 }} transition={{ type: "spring", stiffness: 400, damping: 12 }} className="drop-shadow-[0_0_14px_rgba(139,92,246,0.55)]">
+          <motion.span whileHover={{ rotate: -12, scale: 1.08 }} transition={{ type: "spring", stiffness: 400, damping: 12 }} className="drop-shadow-[0_0_14px_rgba(255,255,255,0.19)]">
             <TailorMark className="size-8" />
           </motion.span>
           <span className="text-[15px] font-semibold tracking-tight text-fg">Tailor</span>

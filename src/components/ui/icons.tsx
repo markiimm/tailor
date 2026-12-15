@@ -14,15 +14,15 @@ export function TailorMark(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" {...props}>
       <defs>
         <linearGradient id="tm-g" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#60a5fa" />
-          <stop offset="0.5" stopColor="#a78bfa" />
-          <stop offset="1" stopColor="#22d3ee" />
+          <stop stopColor="#fafafa" />
+          <stop offset="0.55" stopColor="#d4d4d8" />
+          <stop offset="1" stopColor="#71717a" />
         </linearGradient>
       </defs>
       <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#tm-g)" />
-      <path d="M9 10.5h14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M16 10.5v12" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M16 22.5c0 0 4.5 .5 6.5-3" stroke="#fff" strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="1.5 2.2" />
+      <path d="M9 10.5h14" stroke="#0a0a0a" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 10.5v12" stroke="#0a0a0a" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16 22.5c0 0 4.5 .5 6.5-3" stroke="#0a0a0a" strokeOpacity=".7" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="1.5 2.2" />
     </svg>
   );
 }

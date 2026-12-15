@@ -40,7 +40,7 @@ export const PanelAction = forwardRef<
       aria-label={label}
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.94 }}
-      className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
+      className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-fg/40 ${
         tone === "danger" ? "text-muted hover:bg-rose-500/10 hover:text-rose-400" : active ? "bg-fg/[0.08] text-fg" : "text-muted hover:bg-fg/[0.06] hover:text-fg"
       }`}
     >
@@ -80,7 +80,7 @@ export function ExampleMenu() {
     <div ref={ref} className="relative">
       <Tooltip label="Carregar exemplo" description="Substitui o editor por um componente pronto (botão, card, modal…)" side="bottom">
         <PanelAction
-          icon={<Sparkles className="size-3.5 text-violet-400" />}
+          icon={<Sparkles className="size-3.5 text-fg/75" />}
           label="Exemplos"
           active={open}
           onClick={() => setOpen((o) => !o)}
@@ -111,11 +111,11 @@ export function ExampleMenu() {
                 onClick={() => pick(ex.id)}
                 className={`group flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left text-sm transition-colors hover:bg-fg/[0.06] ${exampleId === ex.id ? "text-fg" : "text-muted hover:text-fg"}`}
               >
-                <span className="grid size-7 place-items-center rounded-lg text-white shadow-md transition-transform group-hover:scale-110" style={{ background: `linear-gradient(135deg, ${ex.accent[0]}, ${ex.accent[1]})` }}>
+                <span className="grid size-7 place-items-center rounded-lg text-white shadow-md transition-transform group-hover:scale-110" style={{ background: "var(--tile)" }}>
                   <ExampleGlyph icon={ex.icon} className="size-3.5" />
                 </span>
                 {ex.name}
-                {exampleId === ex.id && <Check className="ml-auto size-3.5 text-violet-400" />}
+                {exampleId === ex.id && <Check className="ml-auto size-3.5 text-fg/75" />}
               </motion.button>
             ))}
             <div className="my-1 h-px bg-line" />
@@ -166,7 +166,7 @@ function LiveToggle() {
         role="switch"
         aria-checked={live}
         onClick={() => setLive(!live)}
-        className="glass flex h-12 items-center gap-3 rounded-2xl px-4 text-sm outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-violet-400/70"
+        className="glass flex h-12 items-center gap-3 rounded-2xl px-4 text-sm outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-fg/40"
       >
         <span className="relative flex size-2.5">
           {live && <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
@@ -248,7 +248,7 @@ export function ActionBar() {
         </Tooltip>
         <Tooltip label="Exportar componente" description="Gera um componente React (.tsx) com o HTML e as classes — ou baixa como .txt">
           <Button size="lg" disabled={!hasResult} onClick={() => setExportOpen(true)}>
-            <Code2 className="size-4 text-cyan-400" />
+            <Code2 className="size-4 text-fg/75" />
             Exportar React
           </Button>
         </Tooltip>
@@ -261,7 +261,7 @@ export function ActionBar() {
               flash(setShared);
             }}
           >
-            {shared ? <Check className="size-4 text-emerald-400" /> : <Link2 className="size-4 text-blue-400" />}
+            {shared ? <Check className="size-4 text-emerald-400" /> : <Link2 className="size-4 text-fg/75" />}
             Compartilhar
           </Button>
         </Tooltip>

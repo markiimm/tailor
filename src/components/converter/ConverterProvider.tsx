@@ -98,7 +98,7 @@ function burst(el: HTMLElement | null) {
   const origin = r
     ? { x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height / 2) / window.innerHeight }
     : { x: 0.5, y: 0.6 };
-  const colors = ["#3b82f6", "#8b5cf6", "#22d3ee", "#a78bfa", "#ffffff"];
+  const colors = ["#ffffff", "#e4e4e7", "#a1a1aa", "#52525b", "#18181b"];
   confetti({ particleCount: 70, spread: 70, startVelocity: 32, gravity: 0.9, scalar: 0.8, ticks: 160, origin, colors, disableForReducedMotion: true, zIndex: 200 });
   confetti({ particleCount: 25, spread: 120, startVelocity: 18, scalar: 0.5, shapes: ["circle"], origin, colors, zIndex: 200 });
 }

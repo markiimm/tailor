@@ -11,28 +11,28 @@ const STEPS = [
     title: "1. Parse",
     text: "O CSS vira uma árvore (AST) com PostCSS. Seletores aninhados com & são resolvidos e at-rules como @media são identificadas.",
     code: ".btn { &:hover {…} }\n→ .btn:hover",
-    color: "from-blue-500 to-blue-700",
+    color: "from-zinc-400 to-zinc-600",
   },
   {
     icon: Ruler,
     title: "2. Normalização",
     text: "Valores são medidos: px → rem → passo da escala (16px = 4). Cores viram RGB e são comparadas no espaço CIELAB.",
     code: "padding: 12px 24px\n→ 0.75rem · 1.5rem",
-    color: "from-violet-500 to-violet-700",
+    color: "from-zinc-400 to-zinc-600",
   },
   {
     icon: Cpu,
     title: "3. Mapeamento",
     text: "Cada propriedade tem um mapeador próprio. Pseudo-classes e media queries viram variantes (hover:, md:, group-hover:).",
     code: "@media (min-width:768px)\n→ md:py-3 md:px-6",
-    color: "from-cyan-500 to-cyan-700",
+    color: "from-zinc-400 to-zinc-600",
   },
   {
     icon: Combine,
     title: "4. Otimização",
     text: "Declarações sobrescritas são removidas, eixos são mesclados (pt+pb → py, w+h → size) e as classes são ordenadas.",
     code: "pt-3 pb-3 px-3\n→ p-3",
-    color: "from-fuchsia-500 to-purple-700",
+    color: "from-zinc-400 to-zinc-600",
   },
 ];
 
@@ -54,7 +54,7 @@ export function HowItWorks() {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
-          className="absolute top-[52px] right-[12%] left-[12%] hidden h-px origin-left bg-linear-to-r from-blue-500 via-violet-500 to-fuchsia-500 lg:block"
+          className="absolute top-[52px] right-[12%] left-[12%] hidden h-px origin-left bg-linear-to-r from-zinc-400 via-zinc-400 to-zinc-400 lg:block"
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (

@@ -61,7 +61,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
           <div
             aria-hidden
             className={`pointer-events-none absolute -inset-px -z-10 rounded-3xl opacity-0 blur-2xl transition-opacity duration-500 group-focus-within/panel:opacity-60 ${
-              glow === "blue" ? "bg-blue-500/30" : "bg-violet-500/30"
+              glow === "blue" ? "bg-fg/18" : "bg-fg/18"
             }`}
           />
           <div className="relative z-20 flex h-12 items-center gap-3 border-b border-line pr-2 pl-4">
