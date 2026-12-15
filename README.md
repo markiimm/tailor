@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tailor ✂️
 
-## Getting Started
+**CSS em Tailwind, sob medida.** Uma ferramenta para converter CSS em classes Tailwind otimizadas em tempo real. Tudo roda no navegador.
 
-First, run the development server:
+## Recursos
+
+- ⚡ **Conversão em tempo real** enquanto você digita (Monaco Editor)
+- 🧵 **CSS aninhado** (`&:hover`, `@media` dentro de regras), `group-hover` / `peer-*` automáticos
+- 🎯 **186 propriedades CSS** mapeadas: layout, flex/grid, espaçamento, tipografia, cores, gradientes, bordas, sombras/ring, filtros, transições, transformações
+- 🎨 Cores → paleta Tailwind mais próxima (CIELAB) ou hex arbitrário
+- 📐 Valores fora da escala → arbitrários (`p-[13px]`) ou arredondados
+- 🔧 Tailwind **v3 ou v4**, prefixo, `!important`, otimização (mescla `pt+pb → py`, `w+h → size`, remove redundâncias, ordena)
+- ⚠️ Avisos de propriedades não suportadas, com a linha marcada no editor
+- 🪞 **Antes vs Depois**: renderização lado a lado ou com slider
+- 🕘 Histórico (últimas 10 no localStorage), 🔗 links compartilháveis (o CSS fica comprimido na URL)
+- 📦 Exportação: copiar classes, componente React (`.tsx`), `.txt`
+- ⌨️ Atalhos: `Ctrl+Enter` converte, `Ctrl+Shift+C` copia
+- 📱 Responsivo e instalável como **PWA** (funciona offline)
+
+## Stack
+
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Monaco Editor · PostCSS · Lucide
+
+## Rodando localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Teste rápido do conversor: `npx tsx scripts/smoke.ts`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  lib/converter/   # motor de conversão (parser, mapeadores, cores, otimização)
+  lib/             # exemplos, markup/JSX, storage/compartilhamento
+  components/
+    converter/     # workspace, editores, barra de ações, exportação
+    sections/      # exemplos, antes/depois, histórico, tabela, como funciona
+    layout/        # header e footer
+    background/    # grid 3D, partículas, spotlight do cursor
+    ui/            # botões, switches, tilt card, números animados
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Feito por **Marcos Vinicius**
