@@ -142,7 +142,7 @@ function EmptyInput() {
             <ClipboardPaste className="size-3.5" />
             Colar CSS
           </Button>
-          <Button size="sm" onClick={() => loadCss(EXAMPLES[1].css, { exampleId: EXAMPLES[1].id, toast: `Exemplo "${EXAMPLES[1].name}" carregado` })}>
+          <Button size="sm" onClick={() => loadCss(EXAMPLES[0].css, { exampleId: EXAMPLES[0].id, toast: `Exemplo "${EXAMPLES[0].name}" carregado` })}>
             <Sparkles className="size-3.5 text-fg/75" />
             Usar um exemplo
           </Button>

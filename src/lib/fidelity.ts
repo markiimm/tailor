@@ -95,9 +95,11 @@ export function compareSnapshots(original: SnapItem[], tailwind: SnapItem[]): Fi
     check(colorNear(a.c.color, b.c.color), i, "color", fmtColor(a.c.color), fmtColor(b.c.color));
     check(colorNear(a.c.bg, b.c.bg), i, "background-color", fmtColor(a.c.bg), fmtColor(b.c.bg));
     if ((px(a.s["border-top-width"]) ?? 0) > 0) check(colorNear(a.c.bc, b.c.bc), i, "border-color", fmtColor(a.c.bc), fmtColor(b.c.bc));
+    // Raios acima de metade do lado são desenhados iguais (9999px ≡ calc(infinity * 1px))
+    const cap = (p: string, v: number | null, it: SnapItem) => (v !== null && p.includes("radius") ? Math.min(v, Math.min(it.w, it.h) / 2) : v);
     for (const p of NUMERIC) {
-      const va = px(a.s[p]);
-      const vb = px(b.s[p]);
+      const va = cap(p, px(a.s[p]), a);
+      const vb = cap(p, px(b.s[p]), b);
       if (va === null || vb === null) continue;
       check(near(va, vb, p === "opacity" ? 0.02 : 0.6), i, p, a.s[p], b.s[p]);
     }
@@ -131,6 +133,8 @@ window.addEventListener('load',function(){setTimeout(post,350);setTimeout(post,1
 window.addEventListener('resize',function(){clearTimeout(window.__t);window.__t=setTimeout(post,250)});
 var last=-2;document.addEventListener('mouseover',function(e){var i=els().indexOf(e.target);if(i===last)return;last=i;parent.postMessage({__tailor:1,type:'hover',side:SIDE,nonce:NONCE,index:i},'*')});
 document.documentElement.addEventListener('mouseleave',function(){last=-2;parent.postMessage({__tailor:1,type:'hover',side:SIDE,nonce:NONCE,index:-1},'*')});
+var syncing=false;window.addEventListener('scroll',function(){if(syncing){syncing=false;return}parent.postMessage({__tailor:1,type:'scroll',side:SIDE,nonce:NONCE,y:window.scrollY},'*')},{passive:true});
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.__tailorScroll)return;if(Math.abs(window.scrollY-d.y)<1)return;syncing=true;window.scrollTo(0,d.y)});
 var hl=null;window.addEventListener('message',function(e){var d=e.data;if(!d||!d.__tailorHL)return;if(hl){hl.style.outline=hl.__o||'';hl.style.outlineOffset=hl.__oo||'';hl=null}if(d.index<0)return;var el=els()[d.index];if(!el)return;el.__o=el.style.outline;el.__oo=el.style.outlineOffset;el.style.outline='2px dashed #a1a1aa';el.style.outlineOffset='3px';hl=el;});
 })();</script>`;
 }

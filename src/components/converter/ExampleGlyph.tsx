@@ -1,7 +1,8 @@
-import { AppWindow, BadgeDollarSign, CreditCard, FormInput, Megaphone, MousePointerClick, PanelTop, TriangleAlert } from "lucide-react";
+import { AppWindow, Globe, BadgeDollarSign, CreditCard, FormInput, Megaphone, MousePointerClick, PanelTop, TriangleAlert } from "lucide-react";
 import type { ExampleIcon } from "@/lib/examples";
 
 const MAP = {
+  site: Globe,
   button: MousePointerClick,
   card: CreditCard,
   navbar: PanelTop,

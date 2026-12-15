@@ -34,27 +34,32 @@ const DEVICE_WIDTH: Record<Device, number | null> = { mobile: 375, tablet: 768, 
 
 const escapeStyle = (css: string) => css.replace(/<\/style/gi, "<\\/style");
 
-const shell = (surface: Surface) => `
+const bg = (surface: Surface) => (surface === "dark" ? "#09090b" : "#f4f4f5");
+
+const shell = (surface: Surface, page = false) =>
+  page
+    ? `html,body{min-height:100%;background:${bg(surface)}}.__wrap{display:block;width:100%}`
+    : `
 html,body{min-height:100%}
 body{display:flex;align-items:center;justify-content:center;padding:28px;min-height:100vh;
 background:${surface === "dark" ? "#09090b" : "#f4f4f5"};
 background-image:radial-gradient(${surface === "dark" ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.07)"} 1px,transparent 1px);background-size:18px 18px;}
 .__wrap{width:100%;display:flex;justify-content:center}`;
 
-function originalDoc(css: string, html: string, surface: Surface, nonce: string) {
+function originalDoc(css: string, html: string, surface: Surface, nonce: string, page: boolean) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border:0 solid}
 body{font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji";line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit;background:transparent}
 button{cursor:pointer}a{color:inherit;text-decoration:inherit}ul,ol{list-style:none}img,svg{display:block;max-width:100%}
-${shell(surface)}
+${shell(surface, page)}
 ${escapeStyle(css)}
 </style></head><body><div class="__wrap"><div id="__root" style="display:contents">${html}</div></div>${frameScript("original", nonce)}</body></html>`;
 }
 
-function tailwindDoc(origin: string, html: string, rootClass: string, surface: Surface, nonce: string) {
+function tailwindDoc(origin: string, html: string, rootClass: string, surface: Surface, nonce: string, page: boolean) {
   const root = rootClass ? `<div id="__root" class="${rootClass}">${html}</div>` : `<div id="__root" style="display:contents">${html}</div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="${origin}/vendor/tailwindcss-browser.js"></script><style>${shell(surface)}</style></head><body><div class="__wrap">${root}</div>${frameScript("tailwind", nonce)}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="${origin}/vendor/tailwindcss-browser.js"></script><style>${shell(surface, page)}</style></head><body><div class="__wrap">${root}</div>${frameScript("tailwind", nonce)}</body></html>`;
 }
 
 function Frame({ srcDoc, title, frameRef, onLoaded }: { srcDoc: string; title: string; frameRef?: (el: HTMLIFrameElement | null) => void; onLoaded?: () => void }) {
@@ -84,11 +89,11 @@ function Frame({ srcDoc, title, frameRef, onLoaded }: { srcDoc: string; title: s
   );
 }
 
-function SideLabel({ side, className = "" }: { side: Side; className?: string }) {
+function SideLabel({ side, className = "", bottom = false }: { side: Side; className?: string; bottom?: boolean }) {
   const original = side === "original";
   return (
     <span
-      className={`pointer-events-none absolute top-3 z-10 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide uppercase backdrop-blur-md ${
+      className={`pointer-events-none absolute ${bottom ? "bottom-3" : "top-3"} z-10 flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wide uppercase backdrop-blur-md ${
         original ? "bg-fg/9 text-fg/75 ring-1 ring-fg/30" : "bg-fg/9 text-fg/75 ring-1 ring-fg/30"
       } ${className}`}
     >
@@ -143,12 +148,16 @@ export function BeforeAfter() {
   const frames = useRef<Record<string, HTMLIFrameElement | null>>({});
 
   useEffect(() => setOrigin(window.location.origin), []);
+  const page = example?.layout === "page" && markup.original === example.html;
   useEffect(() => {
-    if (example) setSurface(example.surface);
+    if (!example) return;
+    setSurface(example.surface);
+    // Sites de página inteira ficam melhores no slider, em largura total
+    setMode(example.layout === "page" ? "slider" : "split");
   }, [example]);
 
   // Documentos com debounce (evita recarregar o iframe a cada tecla)
-  const input = useMemo(() => ({ css: convertedCss, markup, surface }), [convertedCss, markup, surface]);
+  const input = useMemo(() => ({ css: convertedCss, markup, surface, page }), [convertedCss, markup, surface, page]);
   const [docInput, setDocInput] = useState(input);
   useEffect(() => {
     const id = setTimeout(() => setDocInput(input), 350);
@@ -159,8 +168,8 @@ export function BeforeAfter() {
     const nonce = Math.random().toString(36).slice(2);
     return {
       nonce,
-      original: originalDoc(docInput.css, docInput.markup.original, docInput.surface, nonce),
-      tailwind: origin ? tailwindDoc(origin, docInput.markup.tailwind, docInput.markup.rootClass, docInput.surface, nonce) : "",
+      original: originalDoc(docInput.css, docInput.markup.original, docInput.surface, nonce, docInput.page),
+      tailwind: origin ? tailwindDoc(origin, docInput.markup.tailwind, docInput.markup.rootClass, docInput.surface, nonce, docInput.page) : "",
     };
   }, [docInput, origin]);
 
@@ -178,6 +187,10 @@ export function BeforeAfter() {
     const onMsg = (e: MessageEvent) => {
       const d = e.data as { __tailor?: number; type?: string; side?: Side; nonce?: string; items?: SnapItem[]; index?: number };
       if (!d?.__tailor || d.nonce !== docs.nonce) return;
+      if (d.type === "scroll" && d.side) {
+        const other = frames.current[d.side === "original" ? "tailwind" : "original"];
+        other?.contentWindow?.postMessage({ __tailorScroll: 1, y: (d as { y?: number }).y ?? 0 }, "*");
+      }
       if (d.type === "snap" && d.side && d.items) setSnaps((s) => ({ ...s, [d.side!]: d.items }));
       if (d.type === "hover" && typeof d.index === "number") {
         setHover(d.index);
@@ -348,8 +361,8 @@ export function BeforeAfter() {
               <motion.div key="split" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`grid gap-3 ${device === "desktop" ? "md:grid-cols-2" : device === "tablet" ? "xl:grid-cols-2" : "sm:grid-cols-2"}`}>
                 {(["original", "tailwind"] as const).map((side) => (
                   <div key={side} className="flex justify-center">
-                    <motion.div layout transition={{ type: "spring", stiffness: 200, damping: 28 }} style={viewportStyle} className="relative h-[440px] overflow-hidden rounded-2xl ring-1 ring-line">
-                      <SideLabel side={side} className={side === "original" ? "left-3" : "left-3"} />
+                    <motion.div layout transition={{ type: "spring", stiffness: 200, damping: 28 }} style={viewportStyle} className={`relative ${page ? "h-[600px]" : "h-[440px]"} overflow-hidden rounded-2xl ring-1 ring-line`}>
+                      <SideLabel side={side} bottom={page} className="left-3" />
                       {renderSide(side)}
                     </motion.div>
                   </div>
@@ -363,15 +376,15 @@ export function BeforeAfter() {
                   ref={boxRef}
                   style={viewportStyle}
                   transition={{ type: "spring", stiffness: 200, damping: 28 }}
-                  className="relative h-[480px] overflow-hidden rounded-2xl ring-1 ring-line select-none"
+                  className={`relative ${page ? "h-[640px]" : "h-[480px]"} overflow-hidden rounded-2xl ring-1 ring-line select-none`}
                 >
                   {mode === "slider" ? (
                     <>
-                      <SideLabel side="original" className="left-3" />
-                      <SideLabel side="tailwind" className="right-3" />
+                      <SideLabel side="original" bottom={page} className="left-3" />
+                      <SideLabel side="tailwind" bottom={page} className="right-3" />
                     </>
                   ) : (
-                    <span className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-fg/10 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-fg uppercase backdrop-blur-md">
+                    <span style={page ? { top: "auto", bottom: 12 } : undefined} className="pointer-events-none absolute top-3 left-3 z-10 rounded-full bg-fg/10 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-fg uppercase backdrop-blur-md">
                       Preto = idêntico · cores = diferença
                     </span>
                   )}

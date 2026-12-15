@@ -28,16 +28,18 @@ export function Examples() {
       >
         {EXAMPLES.map((ex) => {
           const active = ex.id === exampleId;
-          const preview = ex.css.split("\n").filter((l) => l.trim()).slice(0, 6);
+          const featured = ex.layout === "page";
+          const preview = ex.css.split("\n").filter((l) => l.trim() && !l.startsWith("/*")).slice(0, 6);
           return (
             <motion.div
               key={ex.id}
+              className={featured ? "sm:col-span-2 lg:col-span-4" : undefined}
               variants={{
                 hidden: { opacity: 0, y: 40, rotateX: -15 },
                 show: { opacity: 1, y: 0, rotateX: 0, transition: { type: "spring", stiffness: 90, damping: 16 } },
               }}
             >
-              <TiltCard max={9} lift={30} className="rounded-3xl">
+              <TiltCard max={featured ? 3 : 9} lift={30} className="rounded-3xl">
                 <button
                   type="button"
                   onClick={() => loadCss(ex.css, { exampleId: ex.id, toast: `Exemplo "${ex.name}" carregado`, scroll: true })}
@@ -65,7 +67,10 @@ export function Examples() {
                     )}
                   </div>
                   <div className="mt-5" style={{ transform: "translateZ(28px)" }}>
-                    <h3 className="font-semibold text-fg">{ex.name}</h3>
+                    <h3 className="flex items-center gap-2 font-semibold text-fg">
+                      {ex.name}
+                      {featured && <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent-fg uppercase">Página inteira</span>}
+                    </h3>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{ex.description}</p>
                   </div>
                   <pre

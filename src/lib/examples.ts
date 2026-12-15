@@ -1,4 +1,5 @@
 export type ExampleIcon =
+  | "site"
   | "button"
   | "card"
   | "navbar"
@@ -17,11 +18,313 @@ export interface Example {
   accent: [string, string];
   /** Fundo da pré-visualização */
   surface: "light" | "dark";
+  /** "page": site de página inteira (sem centralizar, ocupa a largura toda) */
+  layout?: "page";
   css: string;
   html: string;
 }
 
 export const EXAMPLES: Example[] = [
+  {
+    id: "site",
+    name: "Site do Tailor",
+    description: "A própria landing do Tailor: header com blur, hero com texto em degradê, grid responsivo e hovers.",
+    icon: "site",
+    accent: ["#fafafa", "#71717a"],
+    surface: "dark",
+    layout: "page",
+    css: `/* A landing page do Tailor, escrita em CSS puro */
+.site {
+  min-height: 100vh;
+  background-color: #09090b;
+  color: #fafafa;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fafafa, #71717a);
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.links {
+  display: none;
+  gap: 24px;
+  font-size: 14px;
+  color: #a1a1aa;
+
+  & a:hover {
+    color: #fafafa;
+  }
+}
+
+.star {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 24px 48px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.badge b {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background-color: #fafafa;
+  color: #09090b;
+  font-size: 10px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 24px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.title span {
+  background: linear-gradient(90deg, #fafafa, #71717a);
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  max-width: 520px;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn-primary {
+  padding: 12px 22px;
+  border-radius: 12px;
+  background-color: #fafafa;
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 30px -8px rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn-ghost {
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #d4d4d8;
+  font-size: 14px;
+  font-weight: 500;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.editors {
+  display: grid;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #71717a;
+}
+
+.panel-head i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #3f3f46;
+}
+
+.panel-head span {
+  margin-left: 8px;
+}
+
+.code {
+  padding: 16px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: #d4d4d8;
+}
+
+.features {
+  display: grid;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.feature {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.feature h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.feature p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a1a1aa;
+}
+
+.footer {
+  padding: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: #71717a;
+}
+
+@media (min-width: 768px) {
+  .links {
+    display: flex;
+  }
+
+  .title {
+    font-size: 64px;
+  }
+
+  .editors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}`,
+    html: `<div class="site">
+  <header class="nav">
+    <a class="logo"><span class="logo-mark">T</span>Tailor</a>
+    <nav class="links"><a>Conversor</a><a>Exemplos</a><a>Antes vs Depois</a><a>GitHub</a></nav>
+    <a class="star">★ Star on GitHub</a>
+  </header>
+  <section class="hero">
+    <span class="badge"><b>NOVO</b>Tailwind v4 + 186 propriedades CSS</span>
+    <h1 class="title">CSS em Tailwind,<br><span>sob medida.</span></h1>
+    <p class="subtitle">Cole seu CSS e receba classes Tailwind otimizadas em tempo real. Nesting, media queries, pseudo-estados e cores.</p>
+    <div class="actions"><a class="btn-primary">Converter agora</a><a class="btn-ghost">Ver exemplos</a></div>
+  </section>
+  <div class="editors">
+    <div class="panel">
+      <div class="panel-head"><i></i><i></i><i></i><span>input.css</span></div>
+      <pre class="code">.btn {
+  display: flex;
+  padding: 12px 24px;
+  border-radius: 12px;
+}</pre>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><i></i><i></i><i></i><span>tailwind</span></div>
+      <pre class="code">flex py-3 px-6 rounded-xl</pre>
+    </div>
+  </div>
+  <section class="features">
+    <div class="feature"><h3>Tempo real</h3><p>As classes aparecem enquanto você digita, sem apertar nada.</p></div>
+    <div class="feature"><h3>Otimizado</h3><p>py-3 px-6 em vez de quatro paddings. Classes curtas e ordenadas.</p></div>
+    <div class="feature"><h3>Pixel a pixel</h3><p>Compare o antes e o depois com nota de fidelidade visual.</p></div>
+  </section>
+  <footer class="footer">Feito por Marcos Vinicius · Tailor</footer>
+</div>`,
+  },
   {
     id: "button",
     name: "Botão",
@@ -543,4 +846,4 @@ export const EXAMPLES: Example[] = [
   },
 ];
 
-export const DEFAULT_EXAMPLE = EXAMPLES[1];
+export const DEFAULT_EXAMPLE = EXAMPLES[0];
