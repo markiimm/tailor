@@ -46,4 +46,6 @@ src/
 
 ---
 
+🌐 **Demo:** https://tailor-dun-two.vercel.app
+
 Feito por **Marcos Vinicius**
