@@ -2,24 +2,24 @@
 
 import { motion } from "framer-motion";
 import { Bug, Heart, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useConverter } from "@/components/converter/ConverterProvider";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { GithubIcon, TailorMark } from "@/components/ui/icons";
 import { getLocalConversions } from "@/lib/storage";
 import { SITE } from "@/lib/site";
+import { SUPPORTED_PROPERTY_COUNT } from "@/lib/converter";
 
-/** Contador global (simulado): base + crescimento contínuo + conversões locais reais. */
-function useGlobalCounter() {
+/**
+ * Contador honesto: classes convertidas neste navegador (fica no localStorage).
+ * Nada é enviado a servidor, então não existe um total "do mundo todo" para mostrar.
+ */
+function useLocalCounter() {
   const { sessionConversions } = useConverter();
   const [base, setBase] = useState(0);
-  useEffect(() => {
-    const epoch = Date.UTC(2025, 0, 1);
-    const compute = () => 2_418_377 + Math.floor((Date.now() - epoch) / 1000) * 0.07 + getLocalConversions();
-    setBase(Math.floor(compute()));
-    const id = setInterval(() => setBase(Math.floor(compute() + Math.random() * 3)), 3200);
-    return () => clearInterval(id);
-  }, []);
+  // Lido uma vez ao montar; as conversões da sessão somam por cima (o storage já as inclui).
+  const initialSession = useRef(sessionConversions);
+  useEffect(() => setBase(getLocalConversions() - initialSession.current), []);
   return base + sessionConversions;
 }
 
@@ -33,7 +33,8 @@ const LINKS = [
 ];
 
 export function Footer() {
-  const total = useGlobalCounter();
+  const total = useLocalCounter();
+  const hasLocal = total > 0;
 
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-line">
@@ -58,9 +59,9 @@ export function Footer() {
               </span>
               <div>
                 <div className="text-2xl font-semibold tracking-tight text-fg">
-                  <AnimatedNumber value={total} duration={1.2} />
+                  <AnimatedNumber value={hasLocal ? total : SUPPORTED_PROPERTY_COUNT} duration={1.2} />
                 </div>
-                <div className="text-xs text-subtle">classes convertidas no mundo todo</div>
+                <div className="text-xs text-subtle">{hasLocal ? "classes que você já converteu aqui" : "propriedades CSS suportadas"}</div>
               </div>
             </motion.div>
           </div>

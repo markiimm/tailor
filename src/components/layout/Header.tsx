@@ -62,8 +62,12 @@ function useStars() {
   return stars;
 }
 
+/** Abaixo disso o número afasta mais do que convence: mostramos só o convite. */
+const MIN_STARS_TO_SHOW = 20;
+
 function StarButton() {
   const stars = useStars();
+  const showCount = stars !== null && stars >= MIN_STARS_TO_SHOW;
   return (
     <motion.a
       href={SITE.github}
@@ -75,11 +79,15 @@ function StarButton() {
     >
       <span className="pointer-events-none absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       <GithubIcon className="size-4" />
-      Star on GitHub
-      <span className="flex items-center gap-1 rounded-lg bg-fg/[0.06] px-2 py-1 text-muted">
-        <Star className="size-3 transition-all duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
-        <span className="tabular-nums">{stars ?? "—"}</span>
-      </span>
+      Dar estrela
+      {showCount ? (
+        <span className="flex items-center gap-1 rounded-lg bg-fg/[0.06] px-2 py-1 text-muted">
+          <Star className="size-3 transition-all duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
+          <span className="tabular-nums">{stars}</span>
+        </span>
+      ) : (
+        <Star className="mr-2 size-3.5 text-muted transition-all duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
+      )}
     </motion.a>
   );
 }

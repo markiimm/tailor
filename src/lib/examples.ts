@@ -295,7 +295,7 @@ export const EXAMPLES: Example[] = [
   <header class="nav">
     <a class="logo"><span class="logo-mark">T</span>Tailor</a>
     <nav class="links"><a>Conversor</a><a>Exemplos</a><a>Antes vs Depois</a><a>GitHub</a></nav>
-    <a class="star">★ Star on GitHub</a>
+    <a class="star">★ Dar estrela</a>
   </header>
   <section class="hero">
     <span class="badge"><b>NOVO</b>Tailwind v4 + 186 propriedades CSS</span>
