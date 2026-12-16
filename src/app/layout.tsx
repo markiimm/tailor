@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     template: "%s · Tailor",
   },
   description: SITE.description,
+  alternates: { canonical: "/" },
   applicationName: "Tailor",
   keywords: ["css", "tailwind", "tailwindcss", "converter", "css to tailwind", "conversor", "react", "jsx"],
   authors: [{ name: SITE.author, url: SITE.authorGithub }],
@@ -37,6 +38,21 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+/** Dados estruturados: ajudam o Google a mostrar o Tailor como ferramenta gratuita. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Qualquer (navegador)",
+  inLanguage: "pt-BR",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+  author: { "@type": "Person", name: SITE.author, url: SITE.authorGithub },
+};
+
 export const viewport: Viewport = {
   themeColor: "#070707",
   width: "device-width",
@@ -49,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR" className={`dark ${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       </head>
       <body className="min-h-dvh antialiased">
         <ThemeProvider>
