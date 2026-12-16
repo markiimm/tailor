@@ -26,9 +26,11 @@ function ThemeToggle() {
       aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}
       className="relative grid size-9 place-items-center overflow-hidden rounded-xl text-muted transition-colors hover:bg-fg/[0.06] hover:text-fg"
     >
-      <AnimatePresence mode="wait" initial={false}>
+      {/* Sem mode="wait": cliques rápidos trocam o ícone na hora, sem fila de animações. */}
+      <AnimatePresence initial={false}>
         <motion.span
           key={theme}
+          className="absolute inset-0 grid place-items-center"
           initial={{ y: 18, rotate: -90, opacity: 0 }}
           animate={{ y: 0, rotate: 0, opacity: 1 }}
           exit={{ y: -18, rotate: 90, opacity: 0 }}

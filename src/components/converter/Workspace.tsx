@@ -219,7 +219,7 @@ export function Workspace() {
             </Badge>
           </a>
         </motion.div>
-        <motion.h1 variants={item} className="mt-7 text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl md:text-7xl">
+        <motion.h1 variants={item} className="mt-7 text-[clamp(2.25rem,10.5vw,3rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-6xl md:text-7xl">
           <span className="text-shine">CSS em Tailwind,</span>
           <br />
           <span className="text-gradient">sob medida.</span>
