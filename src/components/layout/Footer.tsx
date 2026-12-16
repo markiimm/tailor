@@ -55,7 +55,6 @@ export function Footer() {
             >
               <span className="relative grid size-10 place-items-center rounded-xl bg-linear-to-br from-zinc-600 to-zinc-900 text-white shadow-lg shadow-black/30 ring-1 ring-white/10">
                 <Sparkles className="size-4" />
-                <span className="absolute -top-0.5 -right-0.5 size-2.5 animate-pulse rounded-full bg-emerald-400 ring-2 ring-bg" />
               </span>
               <div>
                 <div className="text-2xl font-semibold tracking-tight text-fg">

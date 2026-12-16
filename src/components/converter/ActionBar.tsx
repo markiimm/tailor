@@ -166,7 +166,7 @@ function LiveToggle() {
         role="switch"
         aria-checked={live}
         onClick={() => setLive(!live)}
-        className="glass flex h-12 w-full items-center gap-3 rounded-2xl px-4 text-sm sm:w-auto outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-fg/40"
+        className="glass flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl px-3 text-sm whitespace-nowrap sm:w-auto sm:gap-3 sm:px-4 outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-fg/40"
       >
         <span className="relative flex size-2.5">
           {live && <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
@@ -174,7 +174,7 @@ function LiveToggle() {
         </span>
         <span className="flex flex-col items-start leading-tight">
           <span className="font-medium text-fg">{live ? "Tempo real" : "Manual"}</span>
-          <span className="text-[10px] text-subtle">{live ? "converte ao digitar" : "converte ao clicar"}</span>
+          <span className="hidden text-[10px] text-subtle sm:block">{live ? "converte ao digitar" : "converte ao clicar"}</span>
         </span>
         <span className={`relative ml-1 flex h-[20px] w-[34px] items-center rounded-full p-[3px] transition-colors ${live ? "bg-emerald-500/80" : "bg-fg/15"}`}>
           <motion.span layout transition={{ type: "spring", stiffness: 700, damping: 32 }} className={`size-3.5 rounded-full bg-white shadow ${live ? "ml-auto" : ""}`} />
