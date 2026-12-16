@@ -57,7 +57,7 @@ export function Segmented<T extends string | number>({ value, onChange, options,
             title={o.title}
             onClick={() => onChange(o.value)}
             className={`relative rounded-[10px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-fg/40 ${
-              size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm"
+              size === "sm" ? "min-h-9 px-2 py-1 text-xs sm:min-h-0 sm:px-2.5" : "px-3.5 py-1.5 text-sm"
             } ${active ? "text-fg" : "text-muted hover:text-fg"}`}
           >
             {active && (

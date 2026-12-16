@@ -39,7 +39,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
   };
 
   return (
-    <div className={`[perspective:1400px] ${className}`}>
+    <div className={`min-w-0 [perspective:1400px] ${className}`}>
       <motion.div
         animate={focused ? { y: 0 } : { y: [0, -5, 0] }}
         transition={focused ? { duration: 0.3 } : { duration: 7, repeat: Infinity, ease: "easeInOut", delay: floatDelay }}
@@ -64,14 +64,14 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
               glow === "blue" ? "bg-fg/18" : "bg-fg/18"
             }`}
           />
-          <div className="relative z-20 flex h-12 items-center gap-3 border-b border-line pr-2 pl-4">
-            <div className="flex gap-1.5" aria-hidden>
+          <div className="relative z-20 flex h-12 items-center gap-2 border-b border-line pr-1.5 pl-3 sm:gap-3 sm:pr-2 sm:pl-4">
+            <div className="hidden gap-1.5 sm:flex" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#ff5f57]/90 transition-transform group-hover/panel:scale-110" />
               <span className="size-2.5 rounded-full bg-[#febc2e]/90 transition-transform delay-75 group-hover/panel:scale-110" />
               <span className="size-2.5 rounded-full bg-[#28c840]/90 transition-transform delay-150 group-hover/panel:scale-110" />
             </div>
             <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-muted">
-              {icon}
+              <span className="hidden sm:inline-flex">{icon}</span>
               {title}
             </div>
             <div className="ml-auto flex items-center gap-1">{actions}</div>

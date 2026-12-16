@@ -40,7 +40,7 @@ export const PanelAction = forwardRef<
       aria-label={label}
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.94 }}
-      className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-fg/40 ${
+      className={`inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs sm:h-8 sm:min-w-0 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-fg/40 ${
         tone === "danger" ? "text-muted hover:bg-rose-500/10 hover:text-rose-400" : active ? "bg-fg/[0.08] text-fg" : "text-muted hover:bg-fg/[0.06] hover:text-fg"
       }`}
     >
@@ -166,7 +166,7 @@ function LiveToggle() {
         role="switch"
         aria-checked={live}
         onClick={() => setLive(!live)}
-        className="glass flex h-12 items-center gap-3 rounded-2xl px-4 text-sm outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-fg/40"
+        className="glass flex h-12 w-full items-center gap-3 rounded-2xl px-4 text-sm sm:w-auto outline-none transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-fg/40"
       >
         <span className="relative flex size-2.5">
           {live && <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
@@ -198,13 +198,13 @@ export function ActionBar() {
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
       {/* 1. Converter */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
         <Tooltip
           label={live ? "Converter agora" : stale ? "Converter alterações" : "Converter"}
           description={live ? "Já converte sozinho — use para forçar, salvar no histórico e comemorar." : "Gera as classes Tailwind a partir do CSS do editor."}
           keys={["Ctrl", "↵"]}
         >
-          <Button id="convert-btn" variant="primary" size="lg" onClick={forceConvert} disabled={converting} className="relative min-w-44">
+          <Button id="convert-btn" variant="primary" size="lg" onClick={forceConvert} disabled={converting} className="relative w-full sm:w-auto sm:min-w-44">
             <AnimatePresence mode="wait" initial={false}>
               {converting ? (
                 <motion.span key="l" className="inline-flex items-center gap-2" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
@@ -231,11 +231,12 @@ export function ActionBar() {
       </div>
 
       {/* 2. Usar o resultado */}
-      <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center lg:ml-auto">
         <span className="mr-1 hidden text-[11px] font-semibold tracking-[0.14em] text-subtle uppercase xl:inline">Usar resultado</span>
-        <Tooltip label="Copiar classes" description="Copia as classes geradas para colar no seu HTML/JSX" keys={["Ctrl", "⇧", "C"]}>
+        <Tooltip className="col-span-2" label="Copiar classes" description="Copia as classes geradas para colar no seu HTML/JSX" keys={["Ctrl", "⇧", "C"]}>
           <Button
             size="lg"
+            className="w-full sm:w-auto"
             disabled={!hasResult}
             onClick={() => {
               copyClasses();
@@ -246,15 +247,17 @@ export function ActionBar() {
             Copiar classes
           </Button>
         </Tooltip>
-        <Tooltip label="Exportar componente" description="Gera um componente React (.tsx) com o HTML e as classes — ou baixa como .txt">
-          <Button size="lg" disabled={!hasResult} onClick={() => setExportOpen(true)}>
+        <Tooltip className="min-w-0" label="Exportar componente" description="Gera um componente React (.tsx) com o HTML e as classes — ou baixa como .txt">
+          <Button size="lg" className="w-full sm:w-auto" disabled={!hasResult} onClick={() => setExportOpen(true)}>
             <Code2 className="size-4 text-fg/75" />
-            Exportar React
+            <span className="sm:hidden">Exportar</span>
+            <span className="hidden sm:inline">Exportar React</span>
           </Button>
         </Tooltip>
-        <Tooltip label="Compartilhar" description="Copia um link com este CSS e as configurações — quem abrir vê o mesmo resultado">
+        <Tooltip className="min-w-0" label="Compartilhar" description="Copia um link com este CSS e as configurações — quem abrir vê o mesmo resultado">
           <Button
             size="lg"
+            className="w-full sm:w-auto"
             disabled={!hasResult}
             onClick={() => {
               share();

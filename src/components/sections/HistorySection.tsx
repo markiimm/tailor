@@ -78,7 +78,7 @@ export function HistorySection() {
                     animate={{ opacity: 1, y: 0, scale: 1, transition: { delay: i * 0.03 } }}
                     exit={{ opacity: 0, scale: 0.9, filter: "blur(6px)" }}
                     transition={{ type: "spring", stiffness: 300, damping: 28 }}
-                    className="spotlight glass highlight group flex flex-col rounded-2xl p-4"
+                    className="spotlight glass highlight group flex min-w-0 flex-col rounded-2xl p-4"
                   >
                     <div className="flex items-start gap-3">
                       <div className="min-w-0 flex-1">
