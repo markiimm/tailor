@@ -60,7 +60,6 @@ function OutputPanel() {
   const copyLabel = outputView === "classes" ? "Copiar" : outputView === "html" ? "Copiar HTML" : "Copiar JSX";
   return (
     <EditorPanel
-      floatDelay={1.2}
       glow="violet"
       icon={<Wind className="size-3.5 text-fg/75" />}
       title={<StepTitle n={2} label="Tailwind" hint="resultado" />}

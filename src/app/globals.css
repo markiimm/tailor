@@ -131,6 +131,31 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  /* Sem o flash cinza do toque: os botões já têm feedback próprio (whileTap / :active). */
+  -webkit-tap-highlight-color: transparent;
+  /* Sem inflar a fonte ao girar o celular. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Toque responde na hora (sem espera de duplo toque) e segurar um botão não seleciona o rótulo. */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* O iOS dá zoom ao focar um campo com fonte < 16px e não volta. O textarea do Monaco é invisível,
+   então subir a fonte dele no toque não muda o visual do editor. */
+@media (pointer: coarse) {
+  .monaco-editor textarea {
+    font-size: 16px !important;
+  }
 }
 
 body {

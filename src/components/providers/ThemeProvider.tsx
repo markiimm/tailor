@@ -11,7 +11,7 @@ interface ThemeCtx {
 
 const Ctx = createContext<ThemeCtx>({ theme: "dark", toggle: () => {} });
 
-export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('tailor:theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);}catch(e){document.documentElement.classList.add('dark')}})();`;
+export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('tailor:theme');var d=t?t==='dark':true;document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#070707':'#f7f7f8');}catch(e){document.documentElement.classList.add('dark')}})();`;
 
 type DocWithVT = Document & {
   startViewTransition?: (cb: () => void) => { ready: Promise<void> };

@@ -117,7 +117,7 @@ export function WhatConverts() {
                 className="group grid items-center gap-2 border-b border-line px-6 py-3.5 transition-colors last:border-0 hover:bg-fg/[0.025] md:grid-cols-[1fr_auto_1fr] md:gap-4"
               >
                 <code className="font-mono text-[13px] text-fg/75 dark:text-fg/75">{r.decl}</code>
-                <ArrowRight className="hidden size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-fg/75 md:block" />
+                <ArrowRight className="hidden size-4 text-subtle transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-fg/75 md:block" />
                 <code className="font-mono text-[13px] font-medium break-all text-fg/75 dark:text-fg/75">{r.classes}</code>
               </motion.li>
             ))}

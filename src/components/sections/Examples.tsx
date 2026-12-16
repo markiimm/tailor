@@ -63,7 +63,7 @@ export function Examples() {
                     {active ? (
                       <span className="rounded-full bg-fg/9 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-fg/75 uppercase">No editor</span>
                     ) : (
-                      <ArrowUpRight className="size-4 text-subtle transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
+                      <ArrowUpRight className="size-4 text-subtle transition-[translate,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg" />
                     )}
                   </div>
                   <div className="mt-5" style={{ transform: "translateZ(28px)" }}>

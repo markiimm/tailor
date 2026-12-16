@@ -9,16 +9,24 @@ import { EXAMPLES } from "@/lib/examples";
 import { useConverter } from "./ConverterProvider";
 import { ExampleGlyph } from "./ExampleGlyph";
 
+const ICON_SWAP = {
+  initial: { scale: 0.5, opacity: 0, filter: "blur(4px)" },
+  animate: { scale: 1, opacity: 1, filter: "blur(0px)" },
+  exit: { scale: 0.5, opacity: 0, filter: "blur(4px)" },
+  transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] as const },
+};
+
 export function CopyIcon({ copied, className = "size-4" }: { copied: boolean; className?: string }) {
   return (
     <span className={`relative grid place-items-center ${className}`}>
-      <AnimatePresence mode="wait" initial={false}>
+      {/* Troca de ícone em crossfade (sem scale(0) e sem esperar a saída): rápida e interrompível. */}
+      <AnimatePresence initial={false}>
         {copied ? (
-          <motion.span key="c" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: "spring", stiffness: 600, damping: 20 }}>
+          <motion.span key="c" className="absolute inset-0 grid place-items-center" {...ICON_SWAP}>
             <Check className={`${className} text-emerald-400`} />
           </motion.span>
         ) : (
-          <motion.span key="i" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
+          <motion.span key="i" className="absolute inset-0 grid place-items-center" {...ICON_SWAP}>
             <Copy className={className} />
           </motion.span>
         )}

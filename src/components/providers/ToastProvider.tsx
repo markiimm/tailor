@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={{ toast }}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[100] flex flex-col items-center gap-2 px-4" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] z-[100] flex flex-col items-center gap-2 px-4" aria-live="polite">
         <AnimatePresence mode="popLayout">
           {toasts.map((t) => (
             <motion.div
@@ -64,9 +64,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               className="glass-strong highlight pointer-events-auto flex min-w-64 max-w-sm items-center gap-3 rounded-2xl py-2.5 pr-5 pl-2.5"
             >
               <motion.span
-                initial={{ scale: 0, rotate: -45 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 500, damping: 18, delay: 0.05 }}
+                initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
+                animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                transition={{ type: "spring", duration: 0.4, bounce: 0.3, delay: 0.05 }}
                 className={`grid size-8 shrink-0 place-items-center rounded-xl bg-linear-to-br shadow-lg ${STYLES[t.variant]}`}
               >
                 {t.variant === "success" ? <AnimatedCheck /> : t.variant === "error" ? <AlertTriangle className="size-4" /> : <Info className="size-4" />}

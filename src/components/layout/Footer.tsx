@@ -71,7 +71,7 @@ export function Footer() {
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <a href={l.href} className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-fg">
-                    <span className="h-px w-0 bg-fg/70 transition-all duration-300 group-hover:w-3" />
+                    <span className="h-px w-0 bg-fg/70 transition-[width] duration-300 group-hover:w-3" />
                     {l.label}
                   </a>
                 </li>

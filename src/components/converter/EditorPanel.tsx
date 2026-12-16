@@ -9,16 +9,15 @@ interface EditorPanelProps {
   actions?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  floatDelay?: number;
   glow?: "blue" | "violet";
   className?: string;
 }
 
 /**
- * Janela de editor em vidro: flutuação suave + tilt 3D sutil no hover.
+ * Janela de editor em vidro com tilt 3D sutil no hover (sem flutuação contínua: é a área de trabalho).
  * O tilt é desativado enquanto o editor está em foco, para não atrapalhar a digitação.
  */
-export function EditorPanel({ title, icon, actions, children, footer, floatDelay = 0, glow = "blue", className = "" }: EditorPanelProps) {
+export function EditorPanel({ title, icon, actions, children, footer, glow = "blue", className = "" }: EditorPanelProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [focused, setFocused] = useState(false);
   const px = useMotionValue(0.5);
@@ -40,10 +39,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
 
   return (
     <div className={`min-w-0 [perspective:1400px] ${className}`}>
-      <motion.div
-        animate={focused ? { y: 0 } : { y: [0, -5, 0] }}
-        transition={focused ? { duration: 0.3 } : { duration: 7, repeat: Infinity, ease: "easeInOut", delay: floatDelay }}
-      >
+      <div>
         <motion.div
           ref={ref}
           onPointerMove={onMove}
@@ -79,7 +75,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
           <div className={`relative h-[360px] overflow-hidden sm:h-[440px] lg:h-[480px] ${footer ? "" : "rounded-b-3xl"}`}>{children}</div>
           {footer && <div className="overflow-hidden rounded-b-3xl border-t border-line">{footer}</div>}
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   );
 }

@@ -82,11 +82,11 @@ function StarButton() {
       Dar estrela
       {showCount ? (
         <span className="flex items-center gap-1 rounded-lg bg-fg/[0.06] px-2 py-1 text-muted">
-          <Star className="size-3 transition-all duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
+          <Star className="size-3 transition-[scale,fill,color] duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
           <span className="tabular-nums">{stars}</span>
         </span>
       ) : (
-        <Star className="mr-2 size-3.5 text-muted transition-all duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
+        <Star className="mr-2 size-3.5 text-muted transition-[scale,fill,color] duration-300 group-hover:scale-125 group-hover:fill-amber-400 group-hover:text-amber-400" />
       )}
     </motion.a>
   );
@@ -104,7 +104,7 @@ export function Header() {
       initial={{ y: -40, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 120, damping: 20 }}
-      className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] sm:pt-[calc(1rem+env(safe-area-inset-top,0px))]"
     >
       <motion.nav
         animate={{ maxWidth: scrolled ? 920 : 1120 }}
