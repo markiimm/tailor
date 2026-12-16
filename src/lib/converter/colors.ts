@@ -1,5 +1,5 @@
 import type { ConvertOptions } from "./types";
-import { arb } from "./values";
+import { arb, arbInner } from "./values";
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
 
@@ -201,9 +201,13 @@ export function isColor(v: string): boolean {
     s === "transparent" ||
     s === "currentcolor" ||
     parseColor(s) !== null ||
+    MODERN_COLOR.test(s) ||
     /^var\(--[\w-]+\)$/.test(s)
   );
 }
+
+/** Funções de cor modernas que não convertemos para RGB: viram valor arbitrário, fiel ao original. */
+const MODERN_COLOR = /^(oklch|oklab|lab|lch|hwb|color|color-mix|light-dark)\(.*\)$/;
 
 function nearestPalette(c: RGBA): string {
   const lab = rgbToLab(c);
@@ -238,6 +242,8 @@ export function colorValue(raw: string, o: ConvertOptions): string | null {
   if (v === "currentcolor") return "current";
   if (v === "inherit") return "inherit";
   if (/^var\(--[\w-]+\)$/.test(raw.trim())) return arb(raw, o, o.version === 3 ? "color" : undefined);
+  // No v3 o tipo explícito evita que `text-[oklch(...)]` seja lido como tamanho de fonte.
+  if (MODERN_COLOR.test(v)) return o.version === 3 ? `[color:${arbInner(raw.trim())}]` : arb(raw, o);
   const c = parseColor(v);
   if (!c) return null;
   const hex = toHex(c);

@@ -808,7 +808,9 @@ function easeClass(v: string): string | null {
     "ease-in": "ease-in",
     "ease-out": "ease-out",
     "ease-in-out": "ease-in-out",
-    ease: "",
+    // `ease` do CSS é cubic-bezier(0.25, 0.1, 0.25, 1); a curva padrão do Tailwind é outra.
+    // Quando escrito explicitamente, mantemos a curva original para não mudar a animação.
+    ease: "ease-[ease]",
   };
   if (s in map) return map[s];
   if (/^cubic-bezier\(/.test(s)) return `ease-[${arbInner(s)}]`;
