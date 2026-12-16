@@ -65,7 +65,7 @@ export function EditorPanel({ title, icon, actions, children, footer, floatDelay
             }`}
           />
           <div className="relative z-20 flex h-12 items-center gap-2 border-b border-line pr-1.5 pl-3 sm:gap-3 sm:pr-2 sm:pl-4">
-            <div className="hidden gap-1.5 sm:flex" aria-hidden>
+            <div className="hidden gap-1.5 sm:flex lg:hidden xl:flex" aria-hidden>
               <span className="size-2.5 rounded-full bg-[#ff5f57]/90 transition-transform group-hover/panel:scale-110" />
               <span className="size-2.5 rounded-full bg-[#febc2e]/90 transition-transform delay-75 group-hover/panel:scale-110" />
               <span className="size-2.5 rounded-full bg-[#28c840]/90 transition-transform delay-150 group-hover/panel:scale-110" />

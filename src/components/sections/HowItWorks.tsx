@@ -38,7 +38,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
+    <section id="como-funciona" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow="Como funciona"
         icon={<Workflow className="size-3.5" />}

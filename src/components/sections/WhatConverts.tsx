@@ -70,7 +70,7 @@ export function WhatConverts() {
   );
 
   return (
-    <section id="o-que-converte" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
+    <section id="o-que-converte" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow="O que é convertido"
         icon={<Layers className="size-3.5" />}

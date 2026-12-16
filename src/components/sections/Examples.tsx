@@ -12,7 +12,7 @@ export function Examples() {
   const { loadCss, exampleId } = useConverter();
 
   return (
-    <section id="exemplos" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
+    <section id="exemplos" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow="Exemplos"
         icon={<LayoutTemplate className="size-3.5" />}

@@ -49,7 +49,7 @@ function StepTitle({ n, label, hint }: { n: number; label: string; hint: string 
     <span className="flex min-w-0 items-center gap-2">
       <span className="grid size-5 shrink-0 place-items-center rounded-md bg-accent text-[10px] font-bold text-accent-fg">{n}</span>
       <span className="truncate font-semibold text-fg">{label}</span>
-      <span className="hidden truncate font-mono text-[11px] font-normal text-subtle md:inline">{hint}</span>
+      <span className="hidden truncate font-mono text-[11px] font-normal text-subtle xl:inline">{hint}</span>
     </span>
   );
 }
@@ -209,7 +209,7 @@ export function Workspace() {
   const headOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
 
   return (
-    <section ref={ref} id="converter" className="relative mx-auto max-w-7xl px-4 pt-32 pb-20 sm:px-6 sm:pt-40">
+    <section ref={ref} id="converter" className="relative mx-auto max-w-7xl px-4 pt-32 pb-8 sm:px-6 sm:pt-40 sm:pb-12">
       <motion.div style={{ y: headY, opacity: headOpacity }} variants={container} initial="hidden" animate="show" className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <motion.div variants={item}>
           <a href="#como-funciona" className="group">

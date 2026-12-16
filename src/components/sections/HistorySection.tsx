@@ -30,7 +30,7 @@ export function HistorySection() {
   }, []);
 
   return (
-    <section id="historico" className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6">
+    <section id="historico" className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
       <SectionHeading
         eyebrow="Histórico"
         icon={<History className="size-3.5" />}
