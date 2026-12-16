@@ -45,7 +45,7 @@ export function StatusPanel() {
         >
           <Stat
             icon={issues.length ? <AlertTriangle className="size-4 text-amber-400" /> : <CheckCircle2 className="size-4 text-emerald-400" />}
-            label={issues.length ? "não convertidas" : "tudo convertido"}
+            label={issues.length ? "não convertidas" : "pendências"}
             tone={issues.length ? "warn" : "ok"}
           >
             <AnimatedNumber value={issues.length} duration={0.4} />
