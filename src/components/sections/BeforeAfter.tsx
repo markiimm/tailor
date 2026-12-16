@@ -165,11 +165,13 @@ export function BeforeAfter() {
   }, [input]);
 
   const docs = useMemo(() => {
+    // Só monta os documentos no cliente: o nonce aleatório no SSR gerava erro de hidratação.
+    if (!origin) return { nonce: "", original: "", tailwind: "" };
     const nonce = Math.random().toString(36).slice(2);
     return {
       nonce,
       original: originalDoc(docInput.css, docInput.markup.original, docInput.surface, nonce, docInput.page),
-      tailwind: origin ? tailwindDoc(origin, docInput.markup.tailwind, docInput.markup.rootClass, docInput.surface, nonce, docInput.page) : "",
+      tailwind: tailwindDoc(origin, docInput.markup.tailwind, docInput.markup.rootClass, docInput.surface, nonce, docInput.page),
     };
   }, [docInput, origin]);
 
