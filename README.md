@@ -30,7 +30,7 @@ npm install
 npm run dev
 ```
 
-Teste rápido do conversor: `npx tsx scripts/smoke.ts`
+Testes do conversor: `npm test`
 
 ## Estrutura
 

@@ -18,6 +18,9 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // copiados de node_modules pelo prebuild
+      "public/monaco/**",
+      "public/vendor/**",
     ],
   },
 ];
